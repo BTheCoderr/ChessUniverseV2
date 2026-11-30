@@ -51,10 +51,19 @@ jobs:
   ios-simulator:
     runs-on: macos-15
     timeout-minutes: 90
+    # One device per runner. Booting iPhone then iPad on the same machine made
+    # Maestro's XCTest driver flake on the second simulator.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: "iPhone 16 Pro Max"
+            slug: iphone-6.9
+          - device: "iPad Pro 13-inch (M4)"
+            slug: ipad-13
     env:
       CI: "1"
       EXPO_NO_TELEMETRY: "1"
-      # Second simulator on the same runner can be slow to accept the XCTest driver.
       MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
       # Optional repository secrets. Without them the app runs in offline mode
       # (Practice, Puzzles, Academy and Legends still work).
@@ -97,15 +106,12 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      - name: Maestro suite + recording — iPhone 6.9"
-        run: bash ../../scripts/qa/ios-sim-capture.sh "iPhone 16 Pro Max" iphone-6.9
-      - name: Maestro suite + recording — iPad 13"
-        if: always() && env.APP != ''
-        run: bash ../../scripts/qa/ios-sim-capture.sh "iPad Pro 13-inch (M4)" ipad-13
+      - name: Maestro suite + recording — ${{ matrix.device }}
+        run: bash ../../scripts/qa/ios-sim-capture.sh "${{ matrix.device }}" ${{ matrix.slug }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-ios-simulator-captures
+          name: native-ios-simulator-captures-${{ matrix.slug }}
           path: qa-captures/native-ios
           if-no-files-found: warn
 
@@ -167,7 +173,8 @@ jobs:
             echo
             echo "Latest: \`$DEST\` from \`$SRC_REF\` @ $SRC_SHA — $RUN_URL"
             echo
-            echo "- \`native-ios-simulator-captures/\`: NATIVE iOS app (Expo Release build) on iOS Simulator."
+            echo "- \`native-ios-simulator-captures-iphone-6.9/\`: NATIVE iOS app on iPhone 16 Pro Max simulator."
+            echo "- \`native-ios-simulator-captures-ipad-13/\`: NATIVE iOS app on iPad Pro 13\" simulator."
             echo "- \`website-captures/\`: the WEBSITE (vite preview) in Chromium. Not native iOS."
           } > README.md
           git add -A

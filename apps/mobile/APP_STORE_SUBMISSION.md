@@ -139,7 +139,8 @@ Required sizes (portrait):
 - iPad 13": **2064 × 2752** (iPad Pro 13-inch (M4) simulator outputs exactly this)
 
 Source: `.github/workflows/ios-simulator-qa.yml` → `qa-captures` branch,
-`runs/<sha>/native-ios-simulator-captures/{iphone-6.9,ipad-13}/*.png`. These are
+`runs/<sha>/native-ios-simulator-captures-iphone-6.9/` and
+`runs/<sha>/native-ios-simulator-captures-ipad-13/` (one GitHub runner per device). These are
 **native iOS app** screens from an unsigned Release simulator build with the status
 bar fixed at 9:41. Website captures live separately under `website-captures/`
 and are named `website-*.png`; **never upload those as iOS screenshots.**
