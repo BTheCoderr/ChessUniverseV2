@@ -1,0 +1,42 @@
+21:37:49.747 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+21:37:49.748 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+21:37:49.792 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:37:49.794 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:37:49.794 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.bthecoderr.chessuniverse" RUNNING
+21:37:59.058 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.bthecoderr.chessuniverse
+21:37:59.059 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.bthecoderr.chessuniverse app during launch
+21:38:09.375 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.bthecoderr.chessuniverse" COMPLETED
+21:38:09.428 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: home-academy RUNNING
+21:38:09.821 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Academy. Learn openings, tactics, strategy, and endgames, title=, value=, text=, hintText=, resource-id=home-academy, bounds=[22,633][1010,781], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=22, y=633, width=988, height=148))
+21:38:10.287 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:38:10.291 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (516, 707) using hierarchy based logic for wait
+21:38:10.294 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:38:10.295 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:38:12.252 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:38:12.252 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: home-academy COMPLETED
+21:38:12.252 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Academy" is visible RUNNING
+21:38:12.516 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Academy" is visible COMPLETED
+21:38:12.517 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: lesson-board-basics RUNNING
+21:38:12.827 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=START HERE · 1, ⌄, Control the center, Why the middle of the board matters., title=, value=, text=, hintText=, resource-id=lesson-board-basics, bounds=[41,267][991,346], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=41, y=267, width=950, height=79))
+21:38:13.426 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:38:13.465 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (516, 306) using hierarchy based logic for wait
+21:38:13.466 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:38:13.466 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:38:14.921 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:38:14.923 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: lesson-board-basics COMPLETED
+21:38:14.923 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "BOARD CHECK" is visible RUNNING
+21:38:15.226 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "BOARD CHECK" is visible COMPLETED
+21:38:15.226 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 05-academy-lesson RUNNING
+21:38:15.227 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:38:15.228 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:38:15.607 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 05-academy-lesson COMPLETED
+21:38:15.609 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: lesson-complete-board-basics RUNNING
+21:38:15.995 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Mark lesson complete, title=, value=, text=, hintText=, resource-id=lesson-complete-board-basics, bounds=[41,514][991,556], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=41, y=514, width=950, height=42))
+21:38:16.593 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:38:16.634 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (516, 535) using hierarchy based logic for wait
+21:38:16.645 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:38:16.646 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:38:18.896 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:38:18.896 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: lesson-complete-board-basics COMPLETED
+21:38:18.897 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Completed ✓" is visible RUNNING
+21:38:19.780 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Completed ✓" is visible COMPLETED

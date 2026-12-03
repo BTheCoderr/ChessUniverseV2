@@ -1,0 +1,11 @@
+device=iPad Pro 13-inch (M4)
+runtime=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+udid=77B00B15-97C1-489A-A7DA-E2D099D63076
+app=ChessUniverse.app
+bundle_version=1.0
+bundle_build=1
+bundle_id=com.bthecoderr.chessuniverse
+captured_at=2026-12-03T21:32:22Z
+source=NATIVE iOS SIMULATOR (Expo Release build, not the website)
+driver_timeout_ms=480000
+maestro_exit=0
