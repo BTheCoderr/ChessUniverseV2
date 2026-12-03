@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -29,30 +31,51 @@ function packageVersion(modulePath) {
   throw new Error(`No package.json above ${modulePath}`);
 }
 
-test("overrides keep Expo SDK 54 and do not pin tar 8 for prebuild", () => {
+test("overrides keep Expo SDK 54 and route tar through the patched extract shim", () => {
   assert.match(pkg.dependencies.expo, /~54\./);
   assert.match(pkg.dependencies["expo-router"], /~6\./);
   assert.equal(pkg.dependencies["react-native"], "0.81.5");
-  assert.equal(pkg.overrides.tar, "7.5.24");
-  assert.notEqual(pkg.overrides.tar, "8.1.1");
+  assert.equal(pkg.dependencies.tar, "file:vendor/tar-extract-stream");
+  assert.equal(pkg.overrides.tar, "$tar");
 });
 
-test("Expo CLI tar.extract still returns a Node stream (tar 7 API)", async () => {
+test("Expo CLI tar.extract stays pipeable and extracts with patched tar 8.1.1", async () => {
   const expoDir = path.dirname(req.resolve("expo/package.json"));
   const cliDir = path.join(expoDir, "node_modules/@expo/cli");
   const tarPath = resolveFrom("tar", cliDir);
-  const { name, version } = packageVersion(tarPath);
-  assert.equal(name, "tar");
-  assert.match(version, /^7\./, `Expo CLI must resolve tar 7.x, got ${version}`);
+  const resolved = packageVersion(tarPath);
+  assert.equal(resolved.name, "tar");
+  assert.equal(resolved.version, "8.1.1");
 
   const tar = req(tarPath);
-  const cwd = mkdtempSync(path.join(os.tmpdir(), "cu-tar-"));
-  const extract = tar.extract({ cwd }, []);
-  assert.equal(
-    typeof extract?.on,
-    "function",
-    "tar.extract({ cwd }) must be pipeable; tar 8 throws 'extract needs input or file'"
+  const patched = packageVersion(req.resolve("node-tar/package.json", { paths: [resolved.dir] }));
+  assert.equal(patched.name, "tar");
+  assert.equal(patched.version, "8.1.1");
+  assert.notEqual(patched.dir, resolved.dir);
+
+  const source = mkdtempSync(path.join(os.tmpdir(), "cu-tar-src-"));
+  const packageDir = path.join(source, "package", "HelloWorld");
+  mkdirSync(packageDir, { recursive: true });
+  writeFileSync(path.join(packageDir, "gitignore"), "keep\n");
+  const archive = path.join(source, "template.tgz");
+  await tar.create({ file: archive, cwd: source, gzip: true }, ["package"]);
+
+  const cwd = mkdtempSync(path.join(os.tmpdir(), "cu-tar-out-"));
+  await pipeline(
+    Readable.from(readFileSync(archive)),
+    tar.extract({
+      cwd,
+      strip: 1,
+      onentry(entry) {
+        entry.path = entry.path.replace(/HelloWorld/g, "ChessUniverse");
+        if (entry.type && /^file$/i.test(entry.type) && path.basename(entry.path) === "gitignore") {
+          entry.path = entry.path.replace(/gitignore$/, ".gitignore");
+        }
+      },
+    }, [])
   );
+
+  assert.equal(readFileSync(path.join(cwd, "ChessUniverse", ".gitignore"), "utf8"), "keep\n");
 });
 
 test("xcode and Expo glob APIs used during prebuild still resolve", () => {
