@@ -1,0 +1,13 @@
+{
+  "name": "tar",
+  "version": "8.1.1",
+  "private": true,
+  "description": "Patched tar 8.1.1 with a pipeable extract() so Expo SDK 54 can keep using pipeline(tar.extract(options)).",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "node-tar": "npm:tar@8.1.1"
+  }
+}

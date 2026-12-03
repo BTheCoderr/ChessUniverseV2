@@ -5,17 +5,23 @@ on:
     branches: [main]
     paths:
       - "apps/mobile/**"
+      - "src/lib/puzzles.ts"
+      - "scripts/sync-mobile-*.mjs"
+      - "supabase/functions/online-game/rules.mjs"
       - ".github/workflows/mobile-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "apps/mobile/**"
+      - "src/lib/puzzles.ts"
+      - "scripts/sync-mobile-*.mjs"
+      - "supabase/functions/online-game/rules.mjs"
       - ".github/workflows/mobile-ci.yml"
 
 jobs:
   mobile-typecheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: apps/mobile
@@ -32,6 +38,12 @@ jobs:
         working-directory: .
       - run: node scripts/sync-mobile-chess-pieces.mjs --check
         working-directory: .
+      - run: node scripts/sync-mobile-puzzles.mjs --check
+        working-directory: .
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Bundle the iOS JavaScript (catches import/runtime-resolution errors without EAS)
+        run: npx expo export --platform ios --output-dir /tmp/expo-export-ios
+      - name: Generate the native iOS project (no CocoaPods; catches Expo tar/prebuild regressions)
+        run: npx expo prebuild --platform ios --clean --no-install

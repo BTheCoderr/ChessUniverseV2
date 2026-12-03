@@ -13,7 +13,7 @@
     "mobile:sync": "npm run build:native && npx cap sync",
     "mobile:init:ios": "npx cap add ios --packagemanager SPM",
     "mobile:init:android": "npx cap add android",
-    "mobile:assets": "npx @capacitor/assets generate --iconBackgroundColor '#d7ff4a' --iconBackgroundColorDark '#101314' --splashBackgroundColor '#0b0e0f' --splashBackgroundColorDark '#0b0e0f'",
+    "mobile:assets": "npx @capacitor/assets generate --iconBackgroundColor '#08152D' --iconBackgroundColorDark '#08152D' --splashBackgroundColor '#08152D' --splashBackgroundColorDark '#08152D'",
     "mobile:open:ios": "npx cap open ios",
     "mobile:open:android": "npx cap open android",
     "mobile:configure": "node scripts/configure-native-projects.mjs",
@@ -37,9 +37,19 @@
     "vite": "^8.3.0",
     "vite-plugin-pwa": "^1.3.0",
     "@capacitor/android": "^8.5.2",
-    "@capacitor/assets": "^3.0.5",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/ios": "^8.5.2"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0",
+    "fast-uri": "3.1.9",
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "serialize-javascript": "7.1.4",
+    "tar": "8.1.1",
+    "terser": "5.51.4",
+    "uuid": "11.1.1"
   },
   "keywords": [
     "chess",
