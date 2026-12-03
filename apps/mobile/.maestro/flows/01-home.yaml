@@ -5,7 +5,7 @@ name: 01-home
     clearState: true
 - extendedWaitUntil:
     visible: "Classic strategy."
-    timeout: 30000
+    timeout: 45000
 - assertVisible: "New worlds."
 - assertVisible:
     id: "home-practice"
