@@ -21,7 +21,7 @@ on:
 jobs:
   mobile-typecheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: apps/mobile
@@ -45,3 +45,5 @@ jobs:
       - run: npm test
       - name: Bundle the iOS JavaScript (catches import/runtime-resolution errors without EAS)
         run: npx expo export --platform ios --output-dir /tmp/expo-export-ios
+      - name: Generate the native iOS project (no CocoaPods; catches Expo tar/prebuild regressions)
+        run: npx expo prebuild --platform ios --clean --no-install

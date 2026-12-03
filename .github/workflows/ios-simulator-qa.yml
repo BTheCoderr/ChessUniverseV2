@@ -27,7 +27,7 @@ jobs:
     # Same gates as CI + Mobile CI, so a release branch is verified before a PR
     # (and its Netlify deploy preview) is opened.
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,6 +47,8 @@ jobs:
           npm run typecheck
           npm test
           npx expo export --platform ios --output-dir /tmp/expo-export-ios
+          # Catches Expo CLI / tar extract regressions without macOS or CocoaPods.
+          npx expo prebuild --platform ios --clean --no-install
 
   ios-simulator:
     runs-on: macos-15
