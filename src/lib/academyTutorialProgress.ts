@@ -53,6 +53,13 @@ export type TutorialLoadResult = { progress: TutorialProgress; synced: boolean }
 export type TutorialSaveResult = TutorialLoadResult & { lessonCompleted: string | null };
 
 export const TUTORIAL_GUEST_OWNER = "guest";
+/**
+ * Progress migrated from the unscoped key of the first native release. That
+ * key cannot say which person made the progress, so it is only ever shown to
+ * the signed-out guest on this device and is never merged into an account.
+ * (Signed-in players of that release already had their progress synced.)
+ */
+export const TUTORIAL_LEGACY_OWNER = "device-legacy";
 /** Field the first native release already uses for completed lesson ids. */
 export const TUTORIAL_REMOTE_LESSONS_FIELD = "mobileAcademyComplete";
 export const TUTORIAL_REMOTE_EXERCISES_FIELD = "academyExercises";
@@ -201,6 +208,12 @@ function isEmpty(progress: TutorialProgress | null) {
   return !progress || (progress.lessons.length === 0 && progress.exercises.length === 0);
 }
 
+/** Guest view = guest progress plus anything migrated from the unscoped legacy key. */
+async function withLegacy(storage: TutorialStorage, progress: TutorialProgress, lessons: readonly TutorialLesson[]) {
+  const legacy = await readProgress(storage, tutorialStorageKey(TUTORIAL_LEGACY_OWNER));
+  return legacy ? mergeTutorialProgress(progress, legacy, lessons) : progress;
+}
+
 async function loadRemote(remote: TutorialRemote, userId: string) {
   try {
     return await remote.loadPreferences(userId);
@@ -232,14 +245,16 @@ export async function loadTutorialProgress(options: TutorialStoreOptions, userId
   let progress = mergeTutorialProgress(stored, null, lessons);
   let dirty = stored !== null && !sameTutorialProgress(stored, progress);
 
-  // First launch after updating from the release that used one unscoped key.
+  // First launch after updating from the release that used one unscoped key:
+  // move it to the device-legacy bucket (guest view only, never an account).
   const legacy = legacyKey ? await readProgress(storage, legacyKey) : null;
   if (legacy) {
-    progress = mergeTutorialProgress(progress, legacy, lessons);
-    dirty = true;
+    const legacyBucket = tutorialStorageKey(TUTORIAL_LEGACY_OWNER);
+    await writeProgress(storage, legacyBucket, mergeTutorialProgress(await readProgress(storage, legacyBucket), legacy, lessons));
+    if (legacyKey) await removeKey(storage, legacyKey);
   }
 
-  // Lessons finished before signing in belong to the first account that signs in.
+  // Lessons finished as a guest in this release belong to the first account that signs in.
   const guest = userId ? await readProgress(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER)) : null;
   if (!isEmpty(guest)) {
     progress = mergeTutorialProgress(progress, guest, lessons);
@@ -247,10 +262,10 @@ export async function loadTutorialProgress(options: TutorialStoreOptions, userId
   }
 
   if (dirty) await writeProgress(storage, ownerKey, progress);
-  if (legacy && legacyKey) await removeKey(storage, legacyKey);
   if (guest) await removeKey(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER));
 
-  if (!userId || !remote) return { progress, synced: false };
+  if (!userId) return { progress: await withLegacy(storage, progress, lessons), synced: false };
+  if (!remote) return { progress, synced: false };
 
   const preferences = await loadRemote(remote, userId);
   if (preferences === null) return { progress, synced: false };
@@ -278,7 +293,8 @@ export async function saveExerciseSolved(
   const { progress, lessonCompleted } = recordExerciseSolved(stored ?? emptyTutorialProgress(), exerciseId, lessons);
   await writeProgress(storage, ownerKey, progress);
 
-  if (!userId || !remote) return { progress, synced: false, lessonCompleted };
+  if (!userId) return { progress: await withLegacy(storage, progress, lessons), synced: false, lessonCompleted };
+  if (!remote) return { progress, synced: false, lessonCompleted };
 
   const preferences = await loadRemote(remote, userId);
   if (preferences === null) return { progress, synced: false, lessonCompleted };

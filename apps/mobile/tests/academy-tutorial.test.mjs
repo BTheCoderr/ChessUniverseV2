@@ -158,26 +158,26 @@ test("lesson completion comes from solved exercises, persists on the device and 
   assert.equal(table.writes.length, writes);
 });
 
-test("progress from iOS 1.0 is kept, and accounts on one iPhone never see each other's progress", async () => {
+test("progress from iOS 1.0 is kept (account) or stays with the guest (device), and accounts never see each other's progress", async () => {
   // 1.0 (4) stored one unscoped list of completed lesson ids.
   const device = memoryStorage({ "academy-complete-v1": JSON.stringify(["safe-king"]) });
   const table = accountTable({ [ALICE]: { mobileAcademyComplete: ["rook-endings"] } });
   const options = { storage: device, remote: table, legacyKey: "academy-complete-v1" };
 
   const alice = await loadTutorialProgress(options, ALICE);
-  assert.deepEqual([...alice.progress.lessons].sort(), ["rook-endings", "safe-king"]);
+  assert.deepEqual(alice.progress.lessons, ["rook-endings"], "unattributed device progress is not given to the first account");
   assert.equal(device.items.has("academy-complete-v1"), false);
   await saveExerciseSolved(options, ALICE, LESSON.exercises[0].id);
 
-  // Sign out: the guest sees nothing. Another account: nothing, and nothing is written to it.
-  assert.deepEqual((await loadTutorialProgress(options, null)).progress, emptyTutorialProgress());
+  // Sign out: the guest sees only the device's old progress, never Alice's. Another account: nothing.
+  assert.deepEqual((await loadTutorialProgress(options, null)).progress, { lessons: ["safe-king"], exercises: [] });
   assert.deepEqual((await loadTutorialProgress(options, BOB)).progress, emptyTutorialProgress());
   assert.equal(table.rows[BOB], undefined);
   assert.ok(table.writes.every((userId) => userId === ALICE));
 
   // Alice still has everything when she returns.
   const back = await loadTutorialProgress(options, ALICE);
-  assert.deepEqual([...back.progress.lessons].sort(), ["rook-endings", "safe-king"]);
+  assert.deepEqual(back.progress.lessons, ["rook-endings"]);
   assert.deepEqual(back.progress.exercises, [LESSON.exercises[0].id]);
   assert.ok(device.items.has(tutorialStorageKey(ALICE)));
 });

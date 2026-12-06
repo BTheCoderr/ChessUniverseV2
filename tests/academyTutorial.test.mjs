@@ -435,28 +435,29 @@ test("progress syncs through the account to another device and keeps other prefe
   assert.deepEqual(table.rows[ALICE].mobileAcademyComplete, [FIRST_LESSON.id]);
 });
 
-test("existing progress is preserved: lessons completed in iOS 1.0 stay completed", async () => {
-  // iOS 1.0 kept one unscoped list of lesson ids on the device…
+test("existing progress is preserved, and unattributed iOS 1.0 device progress never goes to an account", async () => {
+  // iOS 1.0 kept one unscoped list of lesson ids on the device (it cannot say who made it)…
   const legacyKey = "academy-complete-v1";
   const storage = memoryStorage({ [legacyKey]: JSON.stringify(["board-basics"]) });
-  // …and synced lesson ids to the account.
+  // …and synced signed-in players' lesson ids to their account.
   const table = accountTable({ [ALICE]: { mobileAcademyComplete: ["safe-king"], feedback: { sound: true, haptics: false } } });
 
   const loaded = await loadTutorialProgress({ storage, remote: table, legacyKey }, ALICE);
-  assert.equal(isLessonComplete(loaded.progress, "board-basics"), true);
-  assert.equal(isLessonComplete(loaded.progress, "safe-king"), true);
-  assert.equal(completedLessonCount(loaded.progress), 2);
+  assert.equal(isLessonComplete(loaded.progress, "safe-king"), true, "account progress is kept");
+  assert.equal(isLessonComplete(loaded.progress, "board-basics"), false, "device progress is not handed to whoever signs in");
   assert.equal(storage.items.has(legacyKey), false, "the old key is migrated once");
-
-  // The account keeps both lessons and its other settings.
-  assert.deepEqual([...table.rows[ALICE].mobileAcademyComplete].sort(), ["board-basics", "safe-king"]);
+  assert.deepEqual(table.rows[ALICE].mobileAcademyComplete, ["safe-king"]);
   assert.deepEqual(table.rows[ALICE].feedback, { sound: true, haptics: false });
 
   // Solving a new exercise never removes an earlier completion.
   const next = await saveExerciseSolved({ storage, remote: table, legacyKey }, ALICE, "checks-captures/checks");
-  assert.equal(isLessonComplete(next.progress, "board-basics"), true);
   assert.equal(isLessonComplete(next.progress, "safe-king"), true);
   assert.equal(isLessonComplete(next.progress, "checks-captures"), false);
+
+  // The device's old progress stays visible to the signed-out guest.
+  const guestView = await loadTutorialProgress({ storage, remote: table, legacyKey }, null);
+  assert.equal(isLessonComplete(guestView.progress, "board-basics"), true);
+  assert.equal(isLessonComplete(guestView.progress, "safe-king"), false);
 
   // A guest on iOS 1.0 keeps their lessons as well.
   const guestStorage = memoryStorage({ [legacyKey]: JSON.stringify(["rook-endings", 7, null]) });

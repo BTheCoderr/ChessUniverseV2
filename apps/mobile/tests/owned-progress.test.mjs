@@ -31,15 +31,32 @@ test("puzzle progress does not leak between accounts on one device", async () =>
   assert.deepEqual(guest.value, []);
 });
 
-test("the unscoped 1.0 (4) key migrates once into the first owner, then is removed", async () => {
+test("the unscoped 1.0 (4) key is never assigned to whichever account signs in first", async () => {
   const storage = memoryStorage({ "puzzle-progress-v1": JSON.stringify(["a", "b"]) });
-  const first = await loadOwned(opts(storage, fakeRemote({ alice: [] })), "alice");
-  assert.deepEqual(first.value.sort(), ["a", "b"]);
-  assert.equal(storage.data.has("puzzle-progress-v1"), false);
-  const second = await loadOwned(opts(storage, fakeRemote({ bob: [] })), "bob");
-  assert.deepEqual(second.value, []);
-  assert.ok(storage.data.has(ownedKey("puzzle-progress-v2", "alice")));
+  const remoteAlice = fakeRemote({ alice: [] });
+  const first = await loadOwned(opts(storage, remoteAlice), "alice");
+  assert.deepEqual(first.value, [], "Alice does not receive unattributed device progress");
+  assert.equal(remoteAlice.writes.length, 0, "and nothing is uploaded to her account");
+  assert.equal(storage.data.has("puzzle-progress-v1"), false, "legacy key migrated once");
+  const guest = await loadOwned(opts(storage, null), null);
+  assert.deepEqual(guest.value.sort(), ["a", "b"], "the signed-out guest still sees it");
+  const guestAfterSolve = await updateOwned(opts(storage, null), null, (c) => mergeIds(c, ["c"]));
+  assert.deepEqual(guestAfterSolve.value.sort(), ["a", "b", "c"]);
+  const bob = await loadOwned(opts(storage, fakeRemote({ bob: [] })), "bob");
+  assert.deepEqual(bob.value, []);
   assert.equal(GUEST_OWNER, "guest");
+  assert.ok(storage.data.has(ownedKey("puzzle-progress-v2", "device-legacy")));
+});
+
+test("offline recovery: a save made while offline syncs on the next successful load", async () => {
+  const storage = memoryStorage();
+  const offline = fakeRemote({ alice: ["web-1"] }, { failRead: true });
+  const saved = await updateOwned(opts(storage, offline), "alice", (c) => mergeIds(c, ["ios-offline"]));
+  assert.equal(saved.synced, false);
+  const online = fakeRemote({ alice: ["web-1"] });
+  const loaded = await loadOwned(opts(storage, online), "alice");
+  assert.equal(loaded.synced, true);
+  assert.deepEqual(online.accounts.alice.sort(), ["ios-offline", "web-1"]);
 });
 
 test("account progress from the website is merged, never overwritten", async () => {

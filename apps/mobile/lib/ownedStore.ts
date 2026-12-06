@@ -5,8 +5,10 @@
  * Rules (same as the guided Academy store):
  *  - Progress is stored per owner: an account id, or "guest" when signed out.
  *    Signing in as another account never shows the previous owner's progress.
- *  - A legacy unscoped key (written by 1.0 (4)) is migrated once into the first
- *    owner that loads, then removed.
+ *  - A legacy unscoped key (written by 1.0 (4)) cannot say who made the
+ *    progress, so it moves to a "device-legacy" bucket that is shown only to
+ *    the signed-out guest and is never merged into an account. Signed-in
+ *    players of 1.0 (4) already had that progress saved to their account.
  *  - When signed in, local and account progress are merged. Nothing is written
  *    to the account if it could not be read, so a failed request can never
  *    overwrite progress saved from another device or the website.
@@ -37,6 +39,7 @@ export type OwnedStoreOptions<T> = {
 };
 
 export const GUEST_OWNER = "guest";
+export const LEGACY_OWNER = "device-legacy";
 export const ownedKey = (key: string, owner: string) => `${key}:${owner}`;
 
 async function read<T>(o: OwnedStoreOptions<T>, key: string): Promise<T | null> {
@@ -73,6 +76,12 @@ async function safeSave<T>(o: OwnedStoreOptions<T>, userId: string, value: T) {
   }
 }
 
+/** Guest view = guest progress plus anything migrated from the legacy key. */
+async function withLegacy<T>(o: OwnedStoreOptions<T>, value: T) {
+  const legacy = await read(o, ownedKey(o.key, LEGACY_OWNER));
+  return legacy ? o.merge(value, legacy) : value;
+}
+
 export type OwnedResult<T> = { value: T; synced: boolean };
 
 /** Device progress for this owner, merged with the account when signed in. */
@@ -83,8 +92,8 @@ export async function loadOwned<T>(o: OwnedStoreOptions<T>, userId: string | nul
   if (o.legacyKey) {
     const legacy = await read(o, o.legacyKey);
     if (legacy) {
-      value = o.merge(value, legacy);
-      await write(o, key, value);
+      const bucket = ownedKey(o.key, LEGACY_OWNER);
+      await write(o, bucket, o.merge((await read(o, bucket)) ?? o.empty(), legacy));
       try {
         await o.storage.removeItem(o.legacyKey);
       } catch {
@@ -92,7 +101,8 @@ export async function loadOwned<T>(o: OwnedStoreOptions<T>, userId: string | nul
       }
     }
   }
-  if (!userId || !o.remote) return { value, synced: false };
+  if (!userId) return { value: await withLegacy(o, value), synced: false };
+  if (!o.remote) return { value, synced: false };
   const remote = await safeLoad(o, userId);
   if (remote === null) return { value, synced: false };
   const merged = o.merge(value, remote);
@@ -107,7 +117,8 @@ export async function updateOwned<T>(o: OwnedStoreOptions<T>, userId: string | n
   const current = (await read(o, key)) ?? o.empty();
   const next = change(current);
   await write(o, key, next);
-  if (!userId || !o.remote) return { value: next, synced: false };
+  if (!userId) return { value: await withLegacy(o, next), synced: false };
+  if (!o.remote) return { value: next, synced: false };
   const remote = await safeLoad(o, userId);
   if (remote === null) return { value: next, synced: false };
   const merged = o.merge(next, remote);

@@ -77,10 +77,6 @@ function restore(storage: KeyValueStorage, owner: string) {
   }
 }
 
-function hasStash(storage: KeyValueStorage, owner: string) {
-  return OWNER_STASHED_KEYS.some((key) => storage.getItem(stashKey(key, owner)) !== null);
-}
-
 function forgetOwner(storage: KeyValueStorage, owner: string) {
   for (const key of OWNER_STASHED_KEYS) storage.removeItem(stashKey(key, owner));
   storage.removeItem(`${GUIDED_LESSON_PREFIX}${owner}`);
@@ -98,14 +94,14 @@ export function prepareLocalDataForUser(userId: string, storage: KeyValueStorage
       for (const key of PLAYER_SCOPED_KEYS) storage.removeItem(key);
       stash(storage, owner);
       restore(storage, userId);
-    } else if (!owner && hasStash(storage, userId)) {
-      // Returning account on a browser that was used as a guest: keep the
-      // guest's work as the guest's, and bring back this account's own.
+    } else if (!owner) {
+      // Local-only progress found with no recorded owner was made signed out,
+      // or by an earlier release that did not record who made it. It is never
+      // handed to whichever account signs in next: it stays with the guest
+      // (restored on sign-out) and this account gets its own copy back.
       stash(storage, GUEST_OWNER);
       restore(storage, userId);
     }
-    // First sign-in from a guest session with no saved account copy: the
-    // guest's local progress becomes this account's.
 
     storage.setItem(LOCAL_PLAYER_OWNER_KEY, userId);
     return switched;

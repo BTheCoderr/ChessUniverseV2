@@ -36,9 +36,17 @@ test("stashed keys match the website modules' storage constants", () => {
   assert.ok(read("src/lib/puzzleMastery.ts").includes('"chess-universe-puzzle-streak-v1"'));
 });
 
+test("unattributed (legacy or signed-out) progress is never handed to the next account", () => {
+  const s = storage({ [ACADEMY]: "made-signed-out-or-by-an-older-release" });
+  prepareLocalDataForUser("alice", s);
+  assert.equal(s.getItem(ACADEMY), null, "Alice does not receive it");
+  clearLocalPlayerData({}, s);
+  assert.equal(s.getItem(ACADEMY), "made-signed-out-or-by-an-older-release", "it stays with the guest");
+});
+
 test("older Academy progress stays with its account when another account signs in", () => {
-  const s = storage({ [ACADEMY]: "alice-progress" });
-  prepareLocalDataForUser("alice", s); // guest work becomes Alice's
+  const s = storage({ [LOCAL_PLAYER_OWNER_KEY]: "alice", [ACADEMY]: "alice-progress" });
+  prepareLocalDataForUser("alice", s); // recorded owner: this progress is Alice's
   assert.equal(s.getItem(ACADEMY), "alice-progress");
   prepareLocalDataForUser("bob", s);
   assert.equal(s.getItem(ACADEMY), null, "Bob starts clean");

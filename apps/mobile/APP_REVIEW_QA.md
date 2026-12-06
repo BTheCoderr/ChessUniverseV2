@@ -86,6 +86,7 @@ account solely to demonstrate deletion.
 - [ ] CI, Mobile CI and iOS Simulator QA (iPhone + iPad Maestro) passed on the exact release commit
 - [ ] Account isolation (step 10) passed on iPhone and website
 - [ ] `delete-account` confirmed deployed and JWT-protected
+- [ ] Migration `024_player_progress_atomic_merge.sql` reviewed and applied to production (before the website deploy)
 - [ ] Physical-iPhone registration, sign-in, and deletion passed
 - [ ] Offline practice and saved learning progress passed
 - [ ] Multiplayer worked across two real devices
