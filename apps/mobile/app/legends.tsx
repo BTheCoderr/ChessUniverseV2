@@ -21,6 +21,7 @@ import {
 } from "@/lib/legends";
 import {
   awardLegendMedal,
+  emptyLegendRecord,
   loadLegendsProgress,
   medalCount,
   saveLegendsProgress,
@@ -145,7 +146,7 @@ export default function Legends() {
   );
   const countAttempt = useCallback(() => {
     const current = progressRef.current[item.id];
-    const next = { ...progressRef.current, [item.id]: { replay: false, historical: false, rewrite: false, ...current, attempts: (current?.attempts ?? 0) + 1 } };
+    const next = { ...progressRef.current, [item.id]: { ...(current ?? emptyLegendRecord()), attempts: (current?.attempts ?? 0) + 1 } };
     setProgress(next);
     void saveLegendsProgress(session, next);
   }, [item.id, session]);
