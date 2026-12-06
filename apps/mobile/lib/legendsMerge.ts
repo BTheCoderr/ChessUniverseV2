@@ -47,6 +47,11 @@ export function awardLegendMedal(progress: LegendsProgress, id: string, medal: L
   return { ...progress, [id]: { ...current, [medal]: true } };
 }
 
+export function countLegendAttempt(progress: LegendsProgress, id: string): LegendsProgress {
+  const current = progress[id] ?? emptyLegendRecord();
+  return { ...progress, [id]: { ...current, attempts: current.attempts + 1 } };
+}
+
 export function medalCount(progress: LegendsProgress, id: string) {
   const r = progress[id];
   return r ? Number(r.replay) + Number(r.historical) + Number(r.rewrite) : 0;

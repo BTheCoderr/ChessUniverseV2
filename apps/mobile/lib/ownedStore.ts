@@ -12,6 +12,9 @@
  *  - When signed in, local and account progress are merged. Nothing is written
  *    to the account if it could not be read, so a failed request can never
  *    overwrite progress saved from another device or the website.
+ *  - Saves on this device never overwrite each other: each one is applied to
+ *    the value stored at that moment, including while an account request is
+ *    still in flight.
  */
 export type OwnedStorage = {
   getItem(key: string): Promise<string | null>;
@@ -76,6 +79,38 @@ async function safeSave<T>(o: OwnedStoreOptions<T>, userId: string, value: T) {
   }
 }
 
+// Device reads and writes for one key run one at a time. Without this, two
+// saves started together (or a save made while a slow account load was still
+// in flight) would each start from the same stored value and the later write
+// would drop the other one's progress. Network requests are never made while
+// the turn is held, so saving stays instant when the connection is slow.
+const turns = new WeakMap<OwnedStorage, Map<string, Promise<unknown>>>();
+function inTurn<R>(storage: OwnedStorage, key: string, task: () => Promise<R>): Promise<R> {
+  let keys = turns.get(storage);
+  if (!keys) turns.set(storage, (keys = new Map()));
+  const queue = keys;
+  const run = (queue.get(key) ?? Promise.resolve()).then(task);
+  const settled = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  queue.set(key, settled);
+  void settled.then(() => {
+    if (queue.get(key) === settled) queue.delete(key);
+  });
+  return run;
+}
+
+/** Merge `incoming` into what is stored now, not into a value read earlier. */
+function mergeIntoStored<T>(o: OwnedStoreOptions<T>, key: string, incoming: T): Promise<T> {
+  return inTurn(o.storage, key, async () => {
+    const stored = (await read(o, key)) ?? o.empty();
+    const merged = o.merge(stored, incoming);
+    if (!o.same(merged, stored)) await write(o, key, merged);
+    return merged;
+  });
+}
+
 /** Guest view = guest progress plus anything migrated from the legacy key. */
 async function withLegacy<T>(o: OwnedStoreOptions<T>, value: T) {
   const legacy = await read(o, ownedKey(o.key, LEGACY_OWNER));
@@ -88,12 +123,10 @@ export type OwnedResult<T> = { value: T; synced: boolean };
 export async function loadOwned<T>(o: OwnedStoreOptions<T>, userId: string | null): Promise<OwnedResult<T>> {
   const owner = userId ?? GUEST_OWNER;
   const key = ownedKey(o.key, owner);
-  let value = (await read(o, key)) ?? o.empty();
   if (o.legacyKey) {
     const legacy = await read(o, o.legacyKey);
     if (legacy) {
-      const bucket = ownedKey(o.key, LEGACY_OWNER);
-      await write(o, bucket, o.merge((await read(o, bucket)) ?? o.empty(), legacy));
+      await mergeIntoStored(o, ownedKey(o.key, LEGACY_OWNER), legacy);
       try {
         await o.storage.removeItem(o.legacyKey);
       } catch {
@@ -101,12 +134,13 @@ export async function loadOwned<T>(o: OwnedStoreOptions<T>, userId: string | nul
       }
     }
   }
+  const value = await inTurn(o.storage, key, async () => (await read(o, key)) ?? o.empty());
   if (!userId) return { value: await withLegacy(o, value), synced: false };
   if (!o.remote) return { value, synced: false };
   const remote = await safeLoad(o, userId);
   if (remote === null) return { value, synced: false };
-  const merged = o.merge(value, remote);
-  if (!o.same(merged, value)) await write(o, key, merged);
+  // Anything saved on this device while the account was being read is kept.
+  const merged = await mergeIntoStored(o, key, remote);
   const synced = o.same(merged, remote) ? true : await safeSave(o, userId, merged);
   return { value: merged, synced };
 }
@@ -114,15 +148,16 @@ export async function loadOwned<T>(o: OwnedStoreOptions<T>, userId: string | nul
 /** Apply a change for this owner, then merge it into the account (read before write). */
 export async function updateOwned<T>(o: OwnedStoreOptions<T>, userId: string | null, change: (current: T) => T): Promise<OwnedResult<T>> {
   const key = ownedKey(o.key, userId ?? GUEST_OWNER);
-  const current = (await read(o, key)) ?? o.empty();
-  const next = change(current);
-  await write(o, key, next);
+  const next = await inTurn(o.storage, key, async () => {
+    const changed = change((await read(o, key)) ?? o.empty());
+    await write(o, key, changed);
+    return changed;
+  });
   if (!userId) return { value: await withLegacy(o, next), synced: false };
   if (!o.remote) return { value: next, synced: false };
   const remote = await safeLoad(o, userId);
   if (remote === null) return { value: next, synced: false };
-  const merged = o.merge(next, remote);
-  if (!o.same(merged, next)) await write(o, key, merged);
+  const merged = await mergeIntoStored(o, key, remote);
   const synced = o.same(merged, remote) ? true : await safeSave(o, userId, merged);
   return { value: merged, synced };
 }

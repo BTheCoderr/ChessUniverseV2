@@ -21,10 +21,12 @@ import {
 } from "@/lib/legends";
 import {
   awardLegendMedal,
-  emptyLegendRecord,
+  countLegendAttempt,
   loadLegendsProgress,
   medalCount,
-  saveLegendsProgress,
+  mergeLegendsProgress,
+  recordLegendAttempt,
+  recordLegendMedal,
   totalMedals,
   type LegendMedal,
   type LegendsProgress,
@@ -127,30 +129,31 @@ export default function Legends() {
   const expected = history[item.criticalPly];
 
   // Medals belong to one owner (an account, or the guest on this device): start empty on every owner change.
+  // A medal earned while the load is still in flight is kept on screen when the load arrives.
   useEffect(() => {
     let live = true;
     setProgress({});
-    void loadLegendsProgress(session).then((p) => live && setProgress(p));
+    void loadLegendsProgress(session).then((p) => live && setProgress((shown) => mergeLegendsProgress(shown, p)));
     return () => {
       live = false;
     };
   }, [session?.user.id]);
 
+  // Only the change is saved (this medal, this attempt), never the medals held on screen,
+  // so nothing shown for a previous owner can be written to the current one.
   const award = useCallback(
     (medal: LegendMedal) => {
       const next = awardLegendMedal(progressRef.current, item.id, medal);
       if (next === progressRef.current) return;
       setProgress(next);
-      void saveLegendsProgress(session, next);
+      void recordLegendMedal(session, item.id, medal);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     },
     [item.id, session]
   );
   const countAttempt = useCallback(() => {
-    const current = progressRef.current[item.id];
-    const next = { ...progressRef.current, [item.id]: { ...(current ?? emptyLegendRecord()), attempts: (current?.attempts ?? 0) + 1 } };
-    setProgress(next);
-    void saveLegendsProgress(session, next);
+    setProgress(countLegendAttempt(progressRef.current, item.id));
+    void recordLegendAttempt(session, item.id);
   }, [item.id, session]);
 
   // ---- Replay

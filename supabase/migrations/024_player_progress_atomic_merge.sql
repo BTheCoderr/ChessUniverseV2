@@ -49,16 +49,20 @@ language sql
 immutable
 set search_path = ''
 as $$
+  -- This runs inside the trigger, so it must never raise: an error here would
+  -- reject every later save for that account. Attempts are therefore compared
+  -- as numerics (no integer cast that could overflow), and a value that is not
+  -- a record is kept as it is rather than replaced by null.
   select case
-    when jsonb_typeof(existing) is distinct from 'object' then incoming
+    when jsonb_typeof(existing) is distinct from 'object' then coalesce(incoming, existing)
     when jsonb_typeof(incoming) is distinct from 'object' then existing
     else existing || incoming || jsonb_build_object(
       'replay', coalesce(existing -> 'replay' = 'true'::jsonb, false) or coalesce(incoming -> 'replay' = 'true'::jsonb, false),
       'historical', coalesce(existing -> 'historical' = 'true'::jsonb, false) or coalesce(incoming -> 'historical' = 'true'::jsonb, false),
       'rewrite', coalesce(existing -> 'rewrite' = 'true'::jsonb, false) or coalesce(incoming -> 'rewrite' = 'true'::jsonb, false),
       'attempts', greatest(
-        case when jsonb_typeof(existing -> 'attempts') = 'number' then greatest(0, floor((existing ->> 'attempts')::numeric))::integer else 0 end,
-        case when jsonb_typeof(incoming -> 'attempts') = 'number' then greatest(0, floor((incoming ->> 'attempts')::numeric))::integer else 0 end
+        case when jsonb_typeof(existing -> 'attempts') = 'number' then greatest(floor((existing ->> 'attempts')::numeric), 0) else 0 end,
+        case when jsonb_typeof(incoming -> 'attempts') = 'number' then greatest(floor((incoming ->> 'attempts')::numeric), 0) else 0 end
       )
     )
   end;

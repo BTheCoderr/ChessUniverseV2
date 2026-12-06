@@ -1,11 +1,11 @@
 import type { Session } from "@supabase/supabase-js";
 import { famousGames } from "@/lib/famousGameData";
-import { mergeLegends as mergeFor, normalizeLegends as normalizeFor, medalCount, type LegendsProgress } from "@/lib/legendsMerge";
+import { awardLegendMedal, countLegendAttempt, mergeLegends as mergeFor, normalizeLegends as normalizeFor, medalCount, type LegendMedal, type LegendsProgress } from "@/lib/legendsMerge";
 import { loadOwned, updateOwned, type OwnedRemote, type OwnedStoreOptions } from "@/lib/ownedStore";
 import { prefixedStorage } from "@/lib/storage";
 import { supabase } from "@/lib/supabase";
 
-export { awardLegendMedal, emptyLegendRecord, medalCount, type LegendMedal, type LegendRecord, type LegendsProgress } from "@/lib/legendsMerge";
+export { awardLegendMedal, countLegendAttempt, medalCount, type LegendMedal, type LegendRecord, type LegendsProgress } from "@/lib/legendsMerge";
 
 const IDS = famousGames.map((g) => g.id);
 const normalize = (value: unknown) => normalizeFor(value, IDS);
@@ -44,7 +44,21 @@ export async function loadLegendsProgress(session: Session | null): Promise<Lege
   return (await loadOwned(store(), session?.user.id ?? null)).value;
 }
 
-/** Save medals/attempts for this owner and merge them into the account. */
-export async function saveLegendsProgress(session: Session | null, progress: LegendsProgress): Promise<LegendsProgress> {
-  return (await updateOwned(store(), session?.user.id ?? null, (current) => merge(current, progress))).value;
+// Saves take only the change (one medal, one attempt) and apply it to what is
+// stored for this owner. The screen's in-memory medals are never written back,
+// so medals shown for one owner can never be saved to another.
+
+/** Record one earned medal for this owner and merge it into the account. */
+export async function recordLegendMedal(session: Session | null, gameId: string, medal: LegendMedal): Promise<LegendsProgress> {
+  return (await updateOwned(store(), session?.user.id ?? null, (current) => awardLegendMedal(current, gameId, medal))).value;
+}
+
+/** Count one missed attempt for this owner and merge it into the account. */
+export async function recordLegendAttempt(session: Session | null, gameId: string): Promise<LegendsProgress> {
+  return (await updateOwned(store(), session?.user.id ?? null, (current) => countLegendAttempt(current, gameId))).value;
+}
+
+/** Medals shown on screen combined with what was just loaded for the same owner. */
+export function mergeLegendsProgress(shown: LegendsProgress, loaded: LegendsProgress): LegendsProgress {
+  return merge(shown, loaded);
 }

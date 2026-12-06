@@ -520,6 +520,52 @@ test("guest progress moves to the first account that signs in, exactly once", as
   assert.deepEqual(guest.progress, emptyTutorialProgress());
 });
 
+test("simultaneous saves on one device are all kept, and the lesson is still awarded", async () => {
+  const device = memoryStorage();
+  const table = accountTable({ [ALICE]: { feedback: { sound: true, haptics: true }, academyExercises: ["from-website"] } });
+  const options = { storage: device, remote: table };
+
+  // Every exercise of the lesson is saved at the same moment, each starting from the same stored progress.
+  const results = await Promise.all(FIRST_LESSON.exercises.map((exercise) => saveExerciseSolved(options, ALICE, exercise.id)));
+  const ids = FIRST_LESSON.exercises.map((exercise) => exercise.id);
+
+  const stored = JSON.parse(device.items.get(tutorialStorageKey(ALICE)));
+  assert.deepEqual([...stored.exercises].sort(), [...ids, "from-website"].sort(), "no save overwrote another on the device");
+  assert.deepEqual(stored.lessons, [FIRST_LESSON.id]);
+  assert.equal(results.filter((result) => result.lessonCompleted === FIRST_LESSON.id).length, 1, "the lesson is awarded exactly once");
+  assert.deepEqual([...table.rows[ALICE].academyExercises].sort(), [...ids, "from-website"].sort(), "and the account has all of them");
+  assert.deepEqual(table.rows[ALICE].mobileAcademyComplete, [FIRST_LESSON.id]);
+  assert.deepEqual(table.rows[ALICE].feedback, { sound: true, haptics: true }, "other preferences are untouched");
+});
+
+test("an exercise saved while a slow account request is in flight is not overwritten when it returns", async () => {
+  const [first, second, third] = FIRST_LESSON.exercises.map((exercise) => exercise.id);
+  const device = memoryStorage({ [tutorialStorageKey(ALICE)]: JSON.stringify({ lessons: [], exercises: [first] }) });
+  const table = accountTable({ [ALICE]: { academyExercises: ["from-website"] } });
+
+  // The app opens and starts reading the account on a slow connection…
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const slow = { ...table, async loadPreferences(userId) { await gate; return table.loadPreferences(userId); }, savePreferences: table.savePreferences };
+  const loading = loadTutorialProgress({ storage: device, remote: slow }, ALICE);
+  await new Promise((resolve) => setTimeout(resolve, 5));
+
+  // …the learner solves two exercises meanwhile, and those saves cannot reach the account (connection drops).
+  const offline = accountTable();
+  offline.failReads = true;
+  assert.equal((await saveExerciseSolved({ storage: device, remote: offline }, ALICE, second)).synced, false);
+  assert.equal((await saveExerciseSolved({ storage: device, remote: offline }, ALICE, third)).synced, false);
+
+  // The slow read finally returns with progress made on the website.
+  release();
+  const loaded = await loading;
+  const expected = [first, second, third, "from-website"].sort();
+  assert.deepEqual([...loaded.progress.exercises].sort(), expected);
+  assert.deepEqual([...JSON.parse(device.items.get(tutorialStorageKey(ALICE))).exercises].sort(), expected, "the device kept the exercises solved during the load");
+  assert.deepEqual([...table.rows[ALICE].academyExercises].sort(), expected, "and they were uploaded with the website's progress");
+  assert.equal(loaded.synced, true);
+});
+
 test("website Academy runs the shared lessons on the existing board and syncs with the account", async () => {
   const guided = await source("src/components/GuidedLessons.tsx");
   const learn = await source("src/components/LearnChess.tsx");

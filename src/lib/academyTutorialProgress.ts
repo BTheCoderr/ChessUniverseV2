@@ -15,6 +15,8 @@
  * - Device progress is stored per owner ("guest" or the user id). One account's
  *   progress is never shown to, or uploaded for, another account.
  * - Guest progress moves into the first account that signs in, once.
+ * - Saves on one device never overwrite each other: each is applied to the
+ *   progress stored at that moment, even while an account request is in flight.
  */
 import { TUTORIAL_LESSONS, type TutorialLesson } from "./academyTutorial.ts";
 
@@ -204,6 +206,38 @@ async function removeKey(storage: TutorialStorage, key: string) {
   }
 }
 
+// Device reads and writes for one owner run one at a time. Without this, two
+// exercises saved together (or one saved while a slow account request was
+// still in flight) would each start from the same stored progress and the
+// later write would drop the other one's exercise. Network requests are never
+// made while the turn is held, so saving stays instant on a slow connection.
+const turns = new WeakMap<TutorialStorage, Map<string, Promise<unknown>>>();
+function inTurn<R>(storage: TutorialStorage, key: string, task: () => Promise<R>): Promise<R> {
+  let keys = turns.get(storage);
+  if (!keys) turns.set(storage, (keys = new Map()));
+  const queue = keys;
+  const run = (queue.get(key) ?? Promise.resolve()).then(task);
+  const settled = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  queue.set(key, settled);
+  void settled.then(() => {
+    if (queue.get(key) === settled) queue.delete(key);
+  });
+  return run;
+}
+
+/** Merge `incoming` into what is stored now, not into progress read earlier. */
+function mergeIntoStored(storage: TutorialStorage, ownerKey: string, incoming: TutorialProgress, lessons: readonly TutorialLesson[]) {
+  return inTurn(storage, ownerKey, async () => {
+    const stored = (await readProgress(storage, ownerKey)) ?? emptyTutorialProgress();
+    const merged = mergeTutorialProgress(stored, incoming, lessons);
+    if (!sameTutorialProgress(merged, stored)) await writeProgress(storage, ownerKey, merged);
+    return merged;
+  });
+}
+
 function isEmpty(progress: TutorialProgress | null) {
   return !progress || (progress.lessons.length === 0 && progress.exercises.length === 0);
 }
@@ -241,28 +275,30 @@ export async function loadTutorialProgress(options: TutorialStoreOptions, userId
   const owner = userId ?? TUTORIAL_GUEST_OWNER;
   const ownerKey = tutorialStorageKey(owner);
 
-  const stored = await readProgress(storage, ownerKey);
-  let progress = mergeTutorialProgress(stored, null, lessons);
-  let dirty = stored !== null && !sameTutorialProgress(stored, progress);
-
   // First launch after updating from the release that used one unscoped key:
   // move it to the device-legacy bucket (guest view only, never an account).
   const legacy = legacyKey ? await readProgress(storage, legacyKey) : null;
   if (legacy) {
-    const legacyBucket = tutorialStorageKey(TUTORIAL_LEGACY_OWNER);
-    await writeProgress(storage, legacyBucket, mergeTutorialProgress(await readProgress(storage, legacyBucket), legacy, lessons));
+    await mergeIntoStored(storage, tutorialStorageKey(TUTORIAL_LEGACY_OWNER), legacy, lessons);
     if (legacyKey) await removeKey(storage, legacyKey);
   }
 
-  // Lessons finished as a guest in this release belong to the first account that signs in.
-  const guest = userId ? await readProgress(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER)) : null;
-  if (!isEmpty(guest)) {
-    progress = mergeTutorialProgress(progress, guest, lessons);
-    dirty = true;
-  }
+  const progress = await inTurn(storage, ownerKey, async () => {
+    const stored = await readProgress(storage, ownerKey);
+    let current = mergeTutorialProgress(stored, null, lessons);
+    let dirty = stored !== null && !sameTutorialProgress(stored, current);
 
-  if (dirty) await writeProgress(storage, ownerKey, progress);
-  if (guest) await removeKey(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER));
+    // Lessons finished as a guest in this release belong to the first account that signs in.
+    const guest = userId ? await readProgress(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER)) : null;
+    if (!isEmpty(guest)) {
+      current = mergeTutorialProgress(current, guest, lessons);
+      dirty = true;
+    }
+
+    if (dirty) await writeProgress(storage, ownerKey, current);
+    if (guest) await removeKey(storage, tutorialStorageKey(TUTORIAL_GUEST_OWNER));
+    return current;
+  });
 
   if (!userId) return { progress: await withLegacy(storage, progress, lessons), synced: false };
   if (!remote) return { progress, synced: false };
@@ -270,9 +306,9 @@ export async function loadTutorialProgress(options: TutorialStoreOptions, userId
   const preferences = await loadRemote(remote, userId);
   if (preferences === null) return { progress, synced: false };
 
+  // Exercises saved on this device while the account was being read are kept.
   const account = tutorialProgressFromPreferences(preferences);
-  const merged = mergeTutorialProgress(progress, account, lessons);
-  if (!sameTutorialProgress(merged, progress)) await writeProgress(storage, ownerKey, merged);
+  const merged = await mergeIntoStored(storage, ownerKey, account, lessons);
   if (sameTutorialProgress(merged, account)) return { progress: merged, synced: true };
 
   const synced = await saveRemote(remote, userId, preferencesWithTutorialProgress(preferences, merged));
@@ -289,9 +325,12 @@ export async function saveExerciseSolved(
   const lessons = options.lessons ?? TUTORIAL_LESSONS;
   const ownerKey = tutorialStorageKey(userId ?? TUTORIAL_GUEST_OWNER);
 
-  const stored = await readProgress(storage, ownerKey);
-  const { progress, lessonCompleted } = recordExerciseSolved(stored ?? emptyTutorialProgress(), exerciseId, lessons);
-  await writeProgress(storage, ownerKey, progress);
+  const { progress, lessonCompleted } = await inTurn(storage, ownerKey, async () => {
+    const stored = await readProgress(storage, ownerKey);
+    const saved = recordExerciseSolved(stored ?? emptyTutorialProgress(), exerciseId, lessons);
+    await writeProgress(storage, ownerKey, saved.progress);
+    return saved;
+  });
 
   if (!userId) return { progress: await withLegacy(storage, progress, lessons), synced: false, lessonCompleted };
   if (!remote) return { progress, synced: false, lessonCompleted };
@@ -299,8 +338,7 @@ export async function saveExerciseSolved(
   const preferences = await loadRemote(remote, userId);
   if (preferences === null) return { progress, synced: false, lessonCompleted };
 
-  const merged = mergeTutorialProgress(progress, tutorialProgressFromPreferences(preferences), lessons);
-  if (!sameTutorialProgress(merged, progress)) await writeProgress(storage, ownerKey, merged);
+  const merged = await mergeIntoStored(storage, ownerKey, tutorialProgressFromPreferences(preferences), lessons);
   const synced = await saveRemote(remote, userId, preferencesWithTutorialProgress(preferences, merged));
   return { progress: merged, synced, lessonCompleted };
 }

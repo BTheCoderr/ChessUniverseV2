@@ -28,6 +28,28 @@ test("Puzzles and Legends merge remote progress before writing it back", async (
   assert.match(history, /if \(!cloudReady \|\| !userId \|\| !supabase\) return/);
 });
 
+test("Puzzles and Legends never upload the browser copy when the account could not be read", async () => {
+  // A failed read followed by an upload would replace progress saved from the
+  // iOS app or another browser with whatever this browser happens to hold.
+  for (const file of ["src/components/PuzzleMode.tsx", "src/components/HistoryMode.tsx"]) {
+    const code = await source(file);
+    const read = code.slice(code.indexOf(".maybeSingle()"), code.indexOf("return () => {", code.indexOf(".maybeSingle()")));
+    assert.match(read, /if \(error\) return;[\s\S]*setCloudReady\(true\)/, `${file}: a failed read leaves cloud writes off`);
+    assert.doesNotMatch(read, /if \(!error && data\)/, `${file}: no fall-through to setCloudReady after an error`);
+  }
+});
+
+test("account deletion on the website keeps the session and local data when the server did not delete", async () => {
+  const panel = await source("src/components/AuthPanel.tsx");
+  const start = panel.indexOf('"delete-account"');
+  const failure = panel.indexOf("return;", start);
+  const clear = panel.indexOf("clearLocalPlayerData({ forgetAccount: true })", start);
+  const signOut = panel.indexOf("signOut(", start);
+  assert.ok(start > 0 && failure > start, "failure path returns");
+  assert.ok(clear > failure && signOut > clear, "local data and session are only cleared after the failure check");
+  assert.match(panel.slice(start, failure), /if \(error \|\| data\?\.ok !== true\)/, "an unconfirmed deletion counts as a failure");
+});
+
 test("finished Practice games sync and My Games reconciles offline deletions", async () => {
   const practice = await source("src/components/LocalGame.tsx");
   assert.match(practice, /from\("saved_practice_games"\)/);

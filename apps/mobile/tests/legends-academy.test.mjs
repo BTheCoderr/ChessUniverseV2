@@ -84,7 +84,8 @@ test("Legends screen offers Replay, Find the Move, Play the Game and vs Computer
   const screen = read("app/legends.tsx");
   for (const id of ["replay", "find", "play", "rewrite"]) assert.match(screen, new RegExp(`id: "${id}"`));
   assert.match(screen, /chooseAiMove\(next, "medium"\)/);
-  assert.match(screen, /saveLegendsProgress\(session, next\)/);
+  assert.match(screen, /recordLegendMedal\(session, item\.id, medal\)/);
+  assert.match(screen, /recordLegendAttempt\(session, item\.id\)/);
   assert.match(read("lib/legendsProgress.ts"), /legends_progress/);
 });
 

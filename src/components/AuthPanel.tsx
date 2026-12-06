@@ -125,10 +125,12 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
       setDeleting(true);
       setMessage("");
 
-      const { error } = await client.functions.invoke("delete-account", { body: {} });
-      if (error) {
+      // Only a confirmed deletion clears this browser and signs out. Anything
+      // else keeps the session and all local progress so the player can retry.
+      const { data, error } = await client.functions.invoke("delete-account", { body: {} });
+      if (error || data?.ok !== true) {
         setDeleting(false);
-        setMessage(error.message);
+        setMessage(error?.message ?? "The server did not confirm account deletion. Please try again.");
         return;
       }
 
