@@ -10,6 +10,12 @@
  */
 export const AUTH_CONFIRM_PATH = "/auth/confirm";
 
+/** True for the email-link page, including a trailing slash. Nothing else. */
+export function isAuthConfirmPath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  return normalized === AUTH_CONFIRM_PATH;
+}
+
 /**
  * Existing iOS URL scheme from apps/mobile/app.json ("scheme": "chessuniverse").
  * expo-router maps chessuniverse://account to app/account.tsx, which works in

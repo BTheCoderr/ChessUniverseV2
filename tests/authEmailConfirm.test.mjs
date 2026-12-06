@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
   AUTH_CONFIRM_PATH,
   FLOW_COPY,
+  isAuthConfirmPath,
   IOS_APP_SIGN_IN_URL,
   friendlyVerifyError,
   isIOSDevice,
@@ -56,19 +58,76 @@ test("password reset validation", () => {
   for (const flow of Object.values(FLOW_COPY)) assert.ok(flow.title && flow.action && flow.success && flow.detail);
 });
 
+test("an auth link is its own page and never the onboarding home screen", () => {
+  assert.equal(isAuthConfirmPath("/auth/confirm"), true);
+  assert.equal(isAuthConfirmPath("/auth/confirm/"), true);
+  assert.equal(isAuthConfirmPath("/auth/confirm/extra"), false);
+  assert.equal(isAuthConfirmPath("/"), false);
+  assert.equal(isAuthConfirmPath("/support"), false);
+
+  const main = read("src/main.tsx");
+  assert.match(main, /isAuthConfirmPath\(window\.location\.pathname\) \? <AuthConfirmPage \/> : <App \/>/);
+  assert.doesNotMatch(main, /<App \/> : <AuthConfirmPage/);
+  assert.equal(AUTH_CONFIRM_PATH, "/auth/confirm");
+
+  const onboarding = read("src/components/FirstRunOnboarding.tsx");
+  const show = onboarding.slice(onboarding.indexOf("function shouldShow"));
+  const gate = show.indexOf("if (isAuthConfirmPath(window.location.pathname)) return false;");
+  const storage = show.indexOf("localStorage.getItem(ONBOARDING_KEY)");
+  assert.ok(gate > 0 && storage > gate, "the auth path is rejected before onboarding can open");
+  assert.doesNotMatch(read("src/components/AuthConfirmPage.tsx"), /FirstRunOnboarding|Where should we start/);
+
+  const app = read("src/App.tsx");
+  const guard = app.indexOf("if (isAuthConfirmPath(window.location.pathname)) return;");
+  const rewrite = app.indexOf('window.history.pushState({}, "", path);');
+  assert.ok(guard > 0 && rewrite > guard, "the app does not replace an auth URL with the home path");
+});
+
 test("/auth/confirm renders a standalone page that verifies only after a tap", () => {
   const main = read("src/main.tsx");
-  assert.match(main, /AUTH_CONFIRM_PATH \? <AuthConfirmPage \/> : <App \/>/);
+  assert.match(main, /isAuthConfirmPath\(window\.location\.pathname\) \? <AuthConfirmPage \/> : <App \/>/);
   assert.equal(AUTH_CONFIRM_PATH, "/auth/confirm");
   const page = read("src/components/AuthConfirmPage.tsx");
   assert.match(page, /onClick=\{\(\) => void verify\(\)\}/, "token is verified from a button, not on page load");
   assert.match(page, /verifyOtp\(\{ token_hash: request\.tokenHash, type: request\.type \}\)/);
+  assert.match(page, /flow === "recovery" \? \{ name: "set-password" \} : \{ name: "success" \}/);
   assert.match(page, /updateUser\(\{ password \}\)/);
+  assert.match(page, /Choose a new password/);
+  assert.match(page, /Save new password/);
+  assert.equal(FLOW_COPY.recovery.title, "Reset your password");
+  assert.equal(FLOW_COPY.recovery.action, "Continue");
+  assert.equal(FLOW_COPY.signup.title, "Confirm your email");
+  assert.equal(FLOW_COPY.signup.action, "Confirm my email");
   assert.match(page, /Continue to Chess Universe on the web/);
   assert.match(page, /Open Chess Universe/);
   assert.match(page, /stripTokensFromUrl\(\)/);
-  // netlify.toml SPA fallback serves index.html for /auth/confirm
-  assert.match(read("netlify.toml"), /from = "\/\*"\s*\n\s*to = "\/index\.html"\s*\n\s*status = 200/);
+  // A 200 rewrite keeps the path and the token query. A 301/302 can drop them.
+  const netlify = read("netlify.toml");
+  assert.match(netlify, /from = "\/\*"\s*\n\s*to = "\/index\.html"\s*\n\s*status = 200/);
+  assert.doesNotMatch(netlify, /from = "\/\*"[\s\S]{0,80}status = 30[12]/);
+  assert.match(netlify, /ignore = "bash scripts\/netlify-ignore\.sh"/);
+  assert.match(read("vite.config.ts"), /navigateFallbackDenylist: \[\/\^\\\/auth\\\//);
+  const ignore = read("scripts/netlify-ignore.sh");
+  assert.match(ignore, /set \+e/);
+  assert.match(ignore, /^\s*exit 0$/m);
+  assert.match(ignore, /^\s*exit 1$/m);
+  assert.match(read("vite.config.ts"), /importScripts: \["\/sw-auth-reload\.js"\]/);
+  assert.match(read("public/sw-auth-reload.js"), /\/auth\/confirm/);
+  assert.match(read("public/sw-auth-reload.js"), /auth-confirm-ping/);
+  assert.match(read("public/sw-auth-reload.js"), /if \(!current\) await client\.navigate\(client\.url\)/);
+  assert.match(read("index.html"), /auth-confirm-current/);
+});
+
+test("the Netlify ignore script can only skip or build", () => {
+  const run = (cached) => spawnSync("bash", ["scripts/netlify-ignore.sh"], {
+    cwd: new URL("..", import.meta.url),
+    env: { ...process.env, CACHED_COMMIT_REF: cached, COMMIT_REF: "HEAD" },
+    encoding: "utf8",
+    timeout: 20000,
+  });
+  assert.equal(run("HEAD").status, 0, "unchanged site files skip the build");
+  const missing = run("deadbeefdeadbeefdeadbeefdeadbeefdeadbeef");
+  assert.equal(missing.status, 1, "a missing cached commit builds instead of failing the deploy");
 });
 
 const TEMPLATES = {

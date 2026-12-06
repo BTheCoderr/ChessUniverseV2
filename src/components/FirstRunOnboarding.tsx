@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isAuthConfirmPath } from "../lib/authConfirm";
 
 export const ONBOARDING_KEY = "chess-universe-onboarding-v1";
 
@@ -6,6 +7,8 @@ export type OnboardingDestination = "learn" | "play" | "online";
 
 function shouldShow() {
   if (typeof window === "undefined") return false;
+  // A password-reset or confirmation link must never sit behind this dialog.
+  if (isAuthConfirmPath(window.location.pathname)) return false;
   try {
     return window.localStorage.getItem(ONBOARDING_KEY) !== "done";
   } catch {

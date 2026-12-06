@@ -23,6 +23,17 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://chessuniverse.netlify.app/brand/og-image.jpg" />
     <title>Chess Universe</title>
+    <script>
+      // Answers the service worker so a confirmation tab that already loaded
+      // this page is not reloaded out from under the person using it.
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.addEventListener("message", function (event) {
+          if (event.data === "auth-confirm-ping" && event.source) {
+            event.source.postMessage("auth-confirm-current");
+          }
+        });
+      }
+    </script>
   </head>
   <body>
     <form

@@ -19,6 +19,7 @@ import { PuzzleMode } from "./components/PuzzleMode";
 import { NativeTabBar } from "./components/NativeTabBar";
 import { SupportPage } from "./components/SupportPage";
 import { UniverseHub } from "./components/UniverseHub";
+import { isAuthConfirmPath } from "./lib/authConfirm";
 import { clearLocalPlayerData, prepareLocalDataForUser } from "./lib/localPlayerData";
 import {
   PUBLIC_PAGE_PATHS,
@@ -109,6 +110,10 @@ export default function App() {
   };
 
   useEffect(() => {
+    // Never replace an email-link URL with the home path. That page is rendered
+    // without this app, and this guard keeps a future render from swallowing it.
+    if (isAuthConfirmPath(window.location.pathname)) return;
+
     const page = isPublicPage(view) ? view : null;
     document.title = documentTitleFor(page);
 

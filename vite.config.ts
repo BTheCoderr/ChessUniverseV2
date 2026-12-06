@@ -46,6 +46,10 @@ export default defineConfig(({ mode }) => ({
         // public HTML/JS files that should not become part of the offline app shell.
         globPatterns: ["index.html", "assets/*.{js,css}"],
         navigateFallback: "/index.html",
+        // Email links must hit the network. A cached app shell would show onboarding
+        // and drop the recovery token that only exists in this navigation's URL.
+        navigateFallbackDenylist: [/^\/auth\//],
+        importScripts: ["/sw-auth-reload.js"],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
