@@ -1,0 +1,49 @@
+name: Website visual audit (deployed site)
+
+# Screenshots and lime/cache checks against the DEPLOYED website (production and
+# optionally a deploy preview). Builds nothing and never triggers Netlify.
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Comma-separated label=url pairs"
+        default: "production=https://chessuniverse.netlify.app"
+  push:
+    branches: ["qa/visual-audit**"]
+    paths: [".github/workflows/web-visual-audit.yml", "scripts/qa/web-visual-audit.mjs"]
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Audit
+        env:
+          SITES: ${{ inputs.sites || 'production=https://chessuniverse.netlify.app,preview63=https://deploy-preview-63--chessuniverse.netlify.app' }}
+          OUT_DIR: audit
+        run: node scripts/qa/web-visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-visual-audit
+          path: audit
+      - name: Publish to qa-captures branch (audits/<run>)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone --depth 1 --branch qa-captures "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site || { git init -q site && git -C site checkout -q --orphan qa-captures; }
+          mkdir -p "site/audits/$RUN_ID" && cp -R audit/. "site/audits/$RUN_ID/"
+          printf '[build]\n  ignore = "exit 0"\n' > site/netlify.toml
+          cd site && git add -A && git commit -qm "Website visual audit $RUN_ID" && git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:qa-captures
