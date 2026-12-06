@@ -10,6 +10,7 @@ name: 06-legends
 - tapOn:
     id: "home-legends"
 - assertVisible: "Replay greatness."
+- assertVisible: "e2, White pawn"
 - repeat:
     times: 12
     commands:

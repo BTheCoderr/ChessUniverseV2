@@ -9,6 +9,9 @@ executionOrder:
     - 02-practice-vs-computer
     - 03-practice-two-player-undo
     - 04-puzzles
+    - 10-tabs-and-safe-area
+    - 11-undo-computer
+    - 12-guest-progress
     - 05-academy
     - 06-legends
     - 07-online-signed-out

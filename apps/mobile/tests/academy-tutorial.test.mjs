@@ -183,7 +183,7 @@ test("progress from iOS 1.0 is kept (account) or stays with the guest (device), 
 });
 
 test("Academy screen is interactive: board, demonstration, hints, and no manual completion", () => {
-  const screen = read("app/academy.tsx");
+  const screen = read("app/(tabs)/academy.tsx");
   const board = read("components/PositionBoard.tsx");
   const sync = read("lib/progressSync.ts");
   const storage = read("lib/storage.ts");
@@ -228,7 +228,7 @@ test("Academy screen is interactive: board, demonstration, hints, and no manual 
   assert.match(board, /useNativeDriver: true/);
   assert.match(board, /reduceMotion \? 0 : 420/);
   assert.equal(squareAccessibilityLabel("e7", { color: "b", type: "p" }, { hint: true }), "e7, Black pawn, hint");
-  assert.match(read("app/puzzles.tsx"), /<PositionBoard key=\{puzzle\.id\}/);
+  assert.match(read("app/(tabs)/puzzles.tsx"), /key=\{`\$\{puzzle\.id\}:\$\{replayKey\}`\}/);
 });
 
 test("simulator QA plays a lesson to completion instead of tapping a complete button", () => {

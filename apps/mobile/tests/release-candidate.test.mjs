@@ -68,7 +68,7 @@ test("sign-in and sign-up validate input before calling Supabase", () => {
   assert.equal(validateAuthInput("signup", "a@b.co", "secret1", "ab"), "Username must be 3 to 24 characters.");
   assert.equal(validateAuthInput("signup", "a@b.co", "secret1", "knight"), null);
   assert.equal(validateAuthInput("forgot", "a@b.co", ""), null);
-  const account = read("app/account.tsx");
+  const account = read("app/(tabs)/account.tsx");
   assert.match(account, /validateAuthInput\(mode,email,password,username\)/);
   assert.doesNotMatch(account, /Supabase URL and publishable key/, "reviewers must not see developer setup copy");
 });
@@ -84,10 +84,21 @@ test("EAS production builds fail fast without the public Supabase environment", 
 test("solving a puzzle keeps the explanation and the solved position on screen", () => {
   // Found by the Maestro simulator run: saving progress re-ran an effect that
   // cleared the feedback, and a solved-keyed remount reset the board.
-  const code = read("app/puzzles.tsx");
+  const code = read("app/(tabs)/puzzles.tsx");
   assert.doesNotMatch(code, /\[index,puzzle\.id,progress\]/);
-  assert.match(code, /setFeedback\(null\);setShowHint\(false\)\},\[index\]\)/);
-  assert.match(code, /<PositionBoard key=\{puzzle\.id\}/);
+  assert.match(code, /setFeedback\(null\);setShowHint\(false\)/);
+  assert.match(code, /\},\[index\]\)/);
+  assert.match(code, /key=\{`\$\{puzzle\.id\}:\$\{replayKey\}`\}/);
+  assert.doesNotMatch(code, /key=\{[^}]*progress/);
+});
+
+test("undo cancels a pending computer move so the board cannot freeze", () => {
+  const code = read("components/PracticeGame.tsx");
+  assert.match(code, /const gen=\+\+aiGen\.current/);
+  assert.match(code, /if\(gen!==aiGen\.current\)return/);
+  assert.match(code, /finally\{if\(gen===aiGen\.current\)setThinking\(false\)\}/);
+  assert.match(code, /aiGen\.current\+=1/);
+  assert.ok(code.indexOf('testID="practice-status"') < code.indexOf("styles.board,{width:size"), "status must precede the board");
 });
 
 test("practice status is rendered above the board so it is visible with clocks on", () => {

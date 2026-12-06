@@ -74,6 +74,12 @@ jobs:
       # (Practice, Puzzles, Academy and Legends still work).
       EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
       EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+      # Optional disposable accounts. When all four are unset, the signed-in
+      # switch flow is skipped and the guest isolation flow still runs.
+      QA_EMAIL_A: ${{ secrets.QA_EMAIL_A }}
+      QA_PASSWORD_A: ${{ secrets.QA_PASSWORD_A }}
+      QA_EMAIL_B: ${{ secrets.QA_EMAIL_B }}
+      QA_PASSWORD_B: ${{ secrets.QA_PASSWORD_B }}
     defaults:
       run:
         working-directory: apps/mobile

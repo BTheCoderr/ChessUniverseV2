@@ -9,6 +9,9 @@ name: 02-practice-vs-computer
 - assertVisible:
     id: "practice-status"
 - assertVisible: "Black to move"
+- assertVisible: "e7, Black pawn"
+- assertVisible:
+    id: "tab-play"
 - tapOn:
     id: "square-e7"
 - tapOn:
@@ -16,6 +19,7 @@ name: 02-practice-vs-computer
 - extendedWaitUntil:
     visible: "Black to move"
     timeout: 8000
+- assertVisible: "e5, Black pawn"
 - tapOn:
     id: "square-g8"
 - tapOn:
@@ -46,3 +50,12 @@ name: 02-practice-vs-computer
     visible: "Black to move"
     timeout: 8000
 - takeScreenshot: 02b-practice-timed
+- scrollUntilVisible:
+    element:
+      id: "practice-undo"
+    direction: DOWN
+    timeout: 15000
+- assertVisible:
+    id: "tab-play"
+- assertVisible: "Undo round"
+- takeScreenshot: 02c-practice-safe-area

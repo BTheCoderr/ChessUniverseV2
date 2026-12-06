@@ -4,8 +4,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { PracticeGame } from "@/components/PracticeGame";
 
 export default function Practice() {
-  return <SafeAreaView style={styles.safe}><ScrollView contentContainerStyle={styles.content}>
-    <Pressable testID="back" accessibilityRole="button" accessibilityLabel="Back" onPress={()=>router.back()} hitSlop={16}><Text style={styles.back}>← Universe</Text></Pressable>
+  return <SafeAreaView style={styles.safe} edges={["top","left","right"]}><ScrollView contentContainerStyle={styles.content}>
+    <Pressable testID="back" accessibilityRole="button" accessibilityLabel="Universe" onPress={()=>router.navigate("/" as never)} hitSlop={16}><Text style={styles.back}>← Universe</Text></Pressable>
     <Text style={styles.eyebrow}>PLAY</Text><Text style={styles.title}>Practice</Text>
     <Text style={styles.description}>Chess Universe begins with Black moving first. Play the computer or pass the phone between two local players. Choose your difficulty and time control.</Text>
     <PracticeGame />

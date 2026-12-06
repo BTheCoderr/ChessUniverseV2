@@ -1,27 +1,827 @@
 appId: com.bthecoderr.chessuniverse
 name: 04-puzzles
 ---
-- launchApp
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab-puzzles"
+    timeout: 45000
 - tapOn:
-    id: "home-puzzles"
-- assertVisible: "Close the Net"
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible: "Close the Net"
+    timeout: 20000
+- assertVisible: "0/32 solved"
+- assertVisible: "1/32"
+- assertVisible: "device progress"
+- assertVisible:
+    id: "tab-puzzles"
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "Close the Net, unsolved"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-pick-back-rank"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Back-rank finish, unsolved"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-menu"
+    direction: UP
+    timeout: 20000
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "g6, White king"
+- assertVisible: "h6, White queen"
+- assertVisible: "g8, Black king"
 - takeScreenshot: 04-puzzles
-# Wrong move first: feedback must explain the mistake.
+- scrollUntilVisible:
+    element:
+      id: "square-h6"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: "square-h6"
 - tapOn:
     id: "square-h7"
 - assertVisible: "WHY NOT"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-hint"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: "puzzle-hint"
 - assertVisible: "HINT"
-# Correct: Qg7#
 - tapOn:
     id: "square-h6"
 - tapOn:
     id: "square-g7"
 - assertVisible: "WHY IT WORKS"
 - takeScreenshot: 04b-puzzle-solved
+- scrollUntilVisible:
+    element:
+      id: "puzzle-replay"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-replay"
+- assertVisible: "Play the move directly on the board."
+- takeScreenshot: 04c-puzzle-replay
+- scrollUntilVisible:
+    element:
+      id: "square-h6"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-h6"
+- tapOn:
+    id: "square-g7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
 - assertVisible: "Black Strikes"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-skip"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-skip"
+- takeScreenshot: 04d-puzzle-skip
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Take the Gift"
+- scrollUntilVisible:
+    element:
+      id: "square-c4"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-c4"
+- tapOn:
+    id: "square-d5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "New Queen"
+- scrollUntilVisible:
+    element:
+      id: "square-a7"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-a7"
+- tapOn:
+    id: "square-a8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Save the Rook"
+- scrollUntilVisible:
+    element:
+      id: "square-a8"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-a8"
+- tapOn:
+    id: "square-b8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Blocks the File"
+- scrollUntilVisible:
+    element:
+      id: "square-d6"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d6"
+- tapOn:
+    id: "square-e7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Knight Finds the Queen"
+- scrollUntilVisible:
+    element:
+      id: "square-f3"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-f3"
+- tapOn:
+    id: "square-e5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Stop the Check"
+- scrollUntilVisible:
+    element:
+      id: "square-d3"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d3"
+- tapOn:
+    id: "square-e2"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Queen Joins the Attack"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-h5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Activate the Rook"
+- scrollUntilVisible:
+    element:
+      id: "square-a1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-a1"
+- tapOn:
+    id: "square-e1"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Build an Outpost"
+- scrollUntilVisible:
+    element:
+      id: "square-e3"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e3"
+- tapOn:
+    id: "square-d5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Free Your Own Bishop"
+- scrollUntilVisible:
+    element:
+      id: "square-d2"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d2"
+- tapOn:
+    id: "square-d4"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Back-Rank Door Slams"
+- scrollUntilVisible:
+    element:
+      id: "square-e1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e1"
+- tapOn:
+    id: "square-e8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Owns the Back Rank"
+- scrollUntilVisible:
+    element:
+      id: "square-e8"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e8"
+- tapOn:
+    id: "square-e1"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Queen Forks King and Rook"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-d5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Queen Double Attack"
+- scrollUntilVisible:
+    element:
+      id: "square-d8"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d8"
+- tapOn:
+    id: "square-d4"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Open the Board"
+- scrollUntilVisible:
+    element:
+      id: "square-d2"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d2"
+- tapOn:
+    id: "square-d4"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Move the Pawn, Reveal the Rook"
+- scrollUntilVisible:
+    element:
+      id: "square-d4"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d4"
+- tapOn:
+    id: "square-e5"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Clears the Rook Line"
+- scrollUntilVisible:
+    element:
+      id: "square-d5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d5"
+- tapOn:
+    id: "square-e4"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Smothered Mate"
+- scrollUntilVisible:
+    element:
+      id: "square-g5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-g5"
+- tapOn:
+    id: "square-f7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Smothers the King"
+- scrollUntilVisible:
+    element:
+      id: "square-g4"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-g4"
+- tapOn:
+    id: "square-f2"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black's Back-Rank Strike"
+- scrollUntilVisible:
+    element:
+      id: "square-e5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e5"
+- tapOn:
+    id: "square-e1"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Queen and Bishop Battery"
+- scrollUntilVisible:
+    element:
+      id: "square-h5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-h5"
+- tapOn:
+    id: "square-h7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Battery on h2"
+- scrollUntilVisible:
+    element:
+      id: "square-h4"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-h4"
+- tapOn:
+    id: "square-h2"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Promote with Mate"
+- scrollUntilVisible:
+    element:
+      id: "square-c7"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-c7"
+- tapOn:
+    id: "square-c8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Royal Fork"
+- scrollUntilVisible:
+    element:
+      id: "square-d5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d5"
+- tapOn:
+    id: "square-e7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Skewer Through the King"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-b3"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Discovered Check"
+- scrollUntilVisible:
+    element:
+      id: "square-e4"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e4"
+- tapOn:
+    id: "square-a8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Discovers Check"
+- scrollUntilVisible:
+    element:
+      id: "square-e5"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-e5"
+- tapOn:
+    id: "square-h2"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Rook and King Mate"
+- scrollUntilVisible:
+    element:
+      id: "square-a1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-a1"
+- tapOn:
+    id: "square-a8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Arabian Mate"
+- scrollUntilVisible:
+    element:
+      id: "square-b7"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-b7"
+- tapOn:
+    id: "square-h7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Back-rank finish"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-d8"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-next"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "puzzle-next"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-title"
+    direction: UP
+    timeout: 20000
+- assertVisible: "Black Strikes"
+- scrollUntilVisible:
+    element:
+      id: "square-h3"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-h3"
+- tapOn:
+    id: "square-g2"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-complete"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "All 32 puzzles solved"
+- assertVisible:
+    id: "puzzle-complete"
+- takeScreenshot: 04e-puzzle-complete
+- scrollUntilVisible:
+    element:
+      id: "square-g2"
+    direction: UP
+    timeout: 20000
+- assertVisible: "g2, Black queen"
+- assertVisible:
+    id: "tab-puzzles"
+- takeScreenshot: 04f-puzzles-safe-area

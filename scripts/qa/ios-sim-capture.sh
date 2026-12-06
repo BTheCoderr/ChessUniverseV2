@@ -79,6 +79,13 @@ for ATTEMPT in 1 2; do
   sleep 8
   prepare_simulator
 done
+if [ "$STATUS" -eq 0 ] && [ -n "${QA_EMAIL_A:-}" ] && [ -n "${QA_PASSWORD_A:-}" ] && [ -n "${QA_EMAIL_B:-}" ] && [ -n "${QA_PASSWORD_B:-}" ]; then
+  (cd "$OUT" && maestro --device "$UDID" test "$ROOT/apps/mobile/.maestro/optional/10-account-switch.yaml" \
+    -e "QA_EMAIL_A=${QA_EMAIL_A}" -e "QA_PASSWORD_A=${QA_PASSWORD_A}" \
+    -e "QA_EMAIL_B=${QA_EMAIL_B}" -e "QA_PASSWORD_B=${QA_PASSWORD_B}" \
+    --format junit --output "$OUT/maestro-account-switch.xml" --debug-output "$OUT/maestro-account-debug" \
+    --test-output-dir "$OUT/maestro-account-output") || STATUS=$?
+fi
 kill -INT "$REC" || true
 wait "$REC" || true
 # Collect named takeScreenshot captures (Maestro 1.x writes to cwd, 2.x to --test-output-dir).

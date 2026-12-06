@@ -1,0 +1,71 @@
+appId: com.bthecoderr.chessuniverse
+name: 12-guest-progress
+---
+# Guest progress stays on this install and is gone after the app data is cleared.
+# Signed-in switching runs separately when two disposable accounts are provided.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab-puzzles"
+    timeout: 45000
+- tapOn:
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible: "0/32 solved"
+    timeout: 20000
+- assertVisible: "device progress"
+- scrollUntilVisible:
+    element:
+      id: "square-h6"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "square-h6"
+- tapOn:
+    id: "square-g7"
+- assertVisible: "WHY IT WORKS"
+- scrollUntilVisible:
+    element:
+      id: "puzzle-count"
+    direction: UP
+    timeout: 20000
+- assertVisible: "1/32 solved"
+- tapOn:
+    id: "tab-account"
+- extendedWaitUntil:
+    visible: "ACCOUNT"
+    timeout: 20000
+- takeScreenshot: 12-account
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "tab-puzzles"
+    timeout: 45000
+- tapOn:
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible: "1/32 solved"
+    timeout: 20000
+- assertVisible: "device progress"
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "Close the Net, solved"
+- assertVisible: "Black Strikes, unsolved"
+- takeScreenshot: 12b-progress-kept
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab-puzzles"
+    timeout: 45000
+- tapOn:
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible: "0/32 solved"
+    timeout: 20000
+- assertVisible: "device progress"
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "Close the Net, unsolved"
+- takeScreenshot: 12c-progress-cleared

@@ -1,0 +1,42 @@
+appId: com.bthecoderr.chessuniverse
+name: 11-undo-computer
+---
+# Undo a completed computer reply, then confirm the computer answers the next move.
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "tab-play"
+    timeout: 45000
+- tapOn:
+    id: "tab-play"
+- extendedWaitUntil:
+    visible: "Black to move"
+    timeout: 20000
+- tapOn:
+    id: "square-e7"
+- tapOn:
+    id: "square-e5"
+- extendedWaitUntil:
+    visible: "Black to move"
+    timeout: 8000
+- assertVisible: "e5, Black pawn"
+- scrollUntilVisible:
+    element:
+      id: "practice-undo"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "practice-undo"
+- assertVisible: "Black to move"
+- assertVisible: "e7, Black pawn"
+- takeScreenshot: 11-undo-after-computer
+- tapOn:
+    id: "square-e7"
+- tapOn:
+    id: "square-e5"
+- extendedWaitUntil:
+    visible: "Black to move"
+    timeout: 8000
+- assertNotVisible: "is thinking"
+- assertVisible: "e5, Black pawn"
+- takeScreenshot: 11b-computer-replied

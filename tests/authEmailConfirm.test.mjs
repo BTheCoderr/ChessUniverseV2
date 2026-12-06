@@ -44,7 +44,7 @@ test("the Open Chess Universe button uses the existing Expo scheme, not an inven
   const app = JSON.parse(read("apps/mobile/app.json"));
   assert.equal(app.expo.scheme, "chessuniverse");
   assert.equal(IOS_APP_SIGN_IN_URL, `${app.expo.scheme}://account`);
-  assert.ok(existsSync(new URL("../apps/mobile/app/account.tsx", import.meta.url)), "expo-router route for chessuniverse://account");
+  assert.ok(existsSync(new URL("../apps/mobile/app/(tabs)/account.tsx", import.meta.url)), "expo-router route for chessuniverse://account");
   assert.equal(isIOSDevice("Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)"), true);
   assert.equal(isIOSDevice("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 5), true, "iPadOS desktop UA");
   assert.equal(isIOSDevice("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 0), false);
@@ -182,7 +182,7 @@ test("sign-up and reset messages tell people to check spam (shared Brevo sender)
   assert.match(read("src/components/AuthPanel.tsx"), /Account created\. Check your email[^"]*spam or junk/);
   assert.match(read("src/components/AuthPanel.tsx"), /reset link is on its way[^"]*spam or junk/);
   assert.match(read("src/components/SupportPage.tsx"), /confirmation or reset email didn’t arrive/);
-  const app = read("apps/mobile/app/account.tsx");
+  const app = read("apps/mobile/app/(tabs)/account.tsx");
   assert.match(app, /Account created\.[^"]*Check spam or junk/);
   assert.match(app, /we sent a reset link[^"]*Check spam or junk/);
 });

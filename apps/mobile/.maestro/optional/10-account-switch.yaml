@@ -1,0 +1,109 @@
+appId: com.bthecoderr.chessuniverse
+name: 10-account-switch
+---
+# Runs only when QA_EMAIL_A/B and QA_PASSWORD_A/B are passed to Maestro.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab-account"
+    timeout: 45000
+- tapOn:
+    id: "tab-account"
+- tapOn:
+    id: "account-email"
+- inputText: ${QA_EMAIL_A}
+- tapOn:
+    id: "account-password"
+- inputText: ${QA_PASSWORD_A}
+- hideKeyboard
+- tapOn:
+    id: "account-submit"
+- extendedWaitUntil:
+    visible:
+      id: "account-signout"
+    timeout: 30000
+- tapOn:
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible: "account synced"
+    timeout: 20000
+- tapOn:
+    id: "puzzle-menu"
+- runFlow:
+    when:
+      visible: "Close the Net, unsolved"
+    commands:
+      - tapOn:
+          id: "puzzle-menu"
+      - scrollUntilVisible:
+          element:
+            id: "square-h6"
+          direction: DOWN
+          timeout: 20000
+      - tapOn:
+          id: "square-h6"
+      - tapOn:
+          id: "square-g7"
+      - assertVisible: "WHY IT WORKS"
+      - tapOn:
+          id: "puzzle-menu"
+- assertVisible: "Close the Net, solved"
+- tapOn:
+    id: "tab-account"
+- tapOn:
+    id: "account-signout"
+- extendedWaitUntil:
+    visible:
+      id: "account-email"
+    timeout: 20000
+- tapOn:
+    id: "account-email"
+- inputText: ${QA_EMAIL_B}
+- tapOn:
+    id: "account-password"
+- inputText: ${QA_PASSWORD_B}
+- hideKeyboard
+- tapOn:
+    id: "account-submit"
+- extendedWaitUntil:
+    visible:
+      id: "account-signout"
+    timeout: 30000
+- tapOn:
+    id: "tab-puzzles"
+- extendedWaitUntil:
+    visible:
+      id: "puzzle-menu"
+    timeout: 20000
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "Close the Net, unsolved"
+- takeScreenshot: 13-account-b-isolated
+- tapOn:
+    id: "tab-account"
+- tapOn:
+    id: "account-signout"
+- extendedWaitUntil:
+    visible:
+      id: "account-email"
+    timeout: 20000
+- tapOn:
+    id: "account-email"
+- inputText: ${QA_EMAIL_A}
+- tapOn:
+    id: "account-password"
+- inputText: ${QA_PASSWORD_A}
+- hideKeyboard
+- tapOn:
+    id: "account-submit"
+- extendedWaitUntil:
+    visible:
+      id: "account-signout"
+    timeout: 30000
+- tapOn:
+    id: "tab-puzzles"
+- tapOn:
+    id: "puzzle-menu"
+- assertVisible: "Close the Net, solved"
+- takeScreenshot: 13b-account-a-restored

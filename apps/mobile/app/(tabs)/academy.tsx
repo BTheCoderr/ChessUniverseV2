@@ -111,7 +111,7 @@ export default function Academy() {
       : "Saved on this device. It syncs to your account when you are online.";
 
   return (
-    <SafeAreaView style={s.safe}>
+    <SafeAreaView style={s.safe} edges={["top", "left", "right"]}>
       <ScrollView ref={scroll} contentContainerStyle={[s.content, wide && s.contentWide]} keyboardShouldPersistTaps="handled">
         {lesson ? (
           <LessonPlayer
@@ -133,7 +133,7 @@ export default function Academy() {
           />
         ) : (
           <>
-            <Pressable testID="back" accessibilityRole="button" accessibilityLabel="Back" hitSlop={12} onPress={() => router.back()}><Text style={s.back}>← Universe</Text></Pressable>
+            <Pressable testID="back" accessibilityRole="button" accessibilityLabel="Universe" hitSlop={12} onPress={() => router.navigate("/" as never)}><Text style={s.back}>← Universe</Text></Pressable>
             <Text style={s.eyebrow}>LEARN</Text>
             <Text style={s.title}>Academy</Text>
             <Text style={s.intro}>Watch the idea, then play it on the board. A lesson is complete when you have solved every exercise.</Text>

@@ -1,0 +1,70 @@
+appId: com.bthecoderr.chessuniverse
+name: 10-tabs-and-safe-area
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "tab-play"
+    timeout: 45000
+- tapOn:
+    id: "tab-play"
+- extendedWaitUntil:
+    visible: "Black to move"
+    timeout: 20000
+- assertVisible: "e7, Black pawn"
+- tapOn:
+    id: "square-e7"
+- tapOn:
+    id: "square-e5"
+- extendedWaitUntil:
+    visible: "Black to move"
+    timeout: 8000
+- assertVisible: "e5, Black pawn"
+- tapOn:
+    id: "tab-academy"
+- extendedWaitUntil:
+    visible: "Academy"
+    timeout: 20000
+- tapOn:
+    id: "lesson-board-basics"
+- scrollUntilVisible:
+    element:
+      id: "demo-step"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "demo-step"
+- assertVisible: "Move 1 of 7"
+- tapOn:
+    id: "tab-puzzles"
+- assertVisible:
+    id: "puzzle-title"
+- tapOn:
+    id: "tab-academy"
+- scrollUntilVisible:
+    element: "Move 1 of 7"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Move 1 of 7"
+- takeScreenshot: 10-lesson-preserved
+- tapOn:
+    id: "tab-play"
+- assertVisible: "e5, Black pawn"
+- assertVisible: "Black to move"
+- scrollUntilVisible:
+    element:
+      id: "practice-undo"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Undo round"
+- assertVisible:
+    id: "tab-play"
+- assertVisible:
+    id: "tab-universe"
+- assertVisible:
+    id: "tab-academy"
+- assertVisible:
+    id: "tab-puzzles"
+- assertVisible:
+    id: "tab-account"
+- takeScreenshot: 10b-game-preserved-safe-area

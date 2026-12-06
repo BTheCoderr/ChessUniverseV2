@@ -97,7 +97,7 @@ test("Academy ships the website's interactive piece-decision positions", () => {
     const move = board.move({ from: pos.expectedMove.slice(0, 2), to: pos.expectedMove.slice(2, 4), promotion: pos.expectedMove[4] ?? "q" });
     assert.ok(move, `${pos.id}: expected move is legal`);
   }
-  const screen = read("app/academy.tsx");
+  const screen = read("app/(tabs)/academy.tsx");
   assert.match(screen, /academyPositions\.map/);
   assert.match(screen, /orientation=\{pos\.orientation\}/);
 });

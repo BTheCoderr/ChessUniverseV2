@@ -190,7 +190,7 @@ test("a Legends medal and a missed attempt saved at the same moment are both kep
 
 test("account deletion: a failed deletion keeps the session and local progress; a confirmed one clears the device", async () => {
   // Order in the Account screen: server call -> stop on any failure -> clear device -> local sign-out.
-  const account = read("app/account.tsx");
+  const account = read("app/(tabs)/account.tsx");
   const call = account.indexOf('"delete-account"');
   const stop = account.indexOf("return;", call);
   const clear = account.indexOf("await clearStoredData()", call);
@@ -223,13 +223,13 @@ test("puzzles, Legends and Academy positions use the owner-scoped store; screens
   assert.match(sync, /key:"academy-positions-v1"/);
   assert.match(sync, /\{\.\.\.prefs,\[POSITIONS_FIELD\]:value\}/, "positions keep other preferences");
   assert.match(read("lib/legendsProgress.ts"), /key: "legends-progress-v2"/);
-  assert.match(read("app/puzzles.tsx"), /setLoading\(true\);setProgress\(\[\]\)/);
+  assert.match(read("app/(tabs)/puzzles.tsx"), /setLoading\(true\);setProgress\(\[\]\)/);
   assert.match(read("app/legends.tsx"), /setProgress\(\{\}\);/);
-  assert.match(read("app/academy.tsx"), /setDone\(\[\]\);/);
+  assert.match(read("app/(tabs)/academy.tsx"), /setDone\(\[\]\);/);
 });
 
 test("account deletion clears every app-owned key on the device", () => {
   const storage = read("lib/storage.ts");
   assert.match(storage, /key\.startsWith\(PREFIX\)/);
-  assert.match(read("app/account.tsx"), /await clearStoredData\(\)/);
+  assert.match(read("app/(tabs)/account.tsx"), /await clearStoredData\(\)/);
 });
