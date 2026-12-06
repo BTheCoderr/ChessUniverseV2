@@ -63,7 +63,31 @@ for (const run of runs) {
   const browser = await run.launcher.launch();
   for (const flow of flows) {
     const label = `${run.tag}/${flow.name}`;
-    const context = await browser.newContext({ ...run.device, serviceWorkers: "allow" });
+    // Step 1: a returning visitor whose service worker controls the site must land on the
+    // confirmation page, never onboarding. (Real network; the button is not pressed.)
+    {
+      const swContext = await browser.newContext({ ...run.device, serviceWorkers: "allow" });
+      const swPage = await swContext.newPage();
+      try {
+        await swPage.goto(base + "/", { waitUntil: "networkidle" });
+        await swPage.reload({ waitUntil: "networkidle" });
+        const controlled = await swPage.evaluate(() => Boolean(navigator.serviceWorker?.controller));
+        await swPage.goto(base + flow.link, { waitUntil: "networkidle" });
+        await swPage.screenshot({ path: path.join(outDir, `${run.tag}-${flow.name}-0-with-service-worker.png`) });
+        const onboarding = await swPage.locator(".onboarding-backdrop").count() > 0;
+        check(controlled, `${label}: service worker did not take control (returning-visitor case not exercised)`);
+        check(!onboarding, `${label}: onboarding covered the email link with the service worker active`);
+        check(await swPage.getByRole("heading", { name: flow.title }).isVisible(), `${label}: "${flow.title}" not shown with the service worker active`);
+        report.results.push({ label: `${label} (service worker)`, controlled, onboarding });
+      } catch (error) {
+        check(false, `${label} (service worker): ${error.message.split("\n")[0]}`);
+      }
+      await swContext.close();
+    }
+
+    // Step 2: the whole flow with Supabase answered by this script. Playwright cannot intercept
+    // requests that pass through a service worker in WebKit, so this context blocks it.
+    const context = await browser.newContext({ ...run.device, serviceWorkers: "block" });
     const page = await context.newPage();
     const calls = { verify: [], updateUser: [] };
     await context.route(/\/auth\/v1\/verify/, async (route) => {
@@ -76,11 +100,6 @@ for (const run of runs) {
     });
     const result = { label };
     try {
-      // A returning visitor: service worker installed and controlling.
-      await page.goto(base + "/", { waitUntil: "networkidle" });
-      await page.reload({ waitUntil: "networkidle" });
-      result.swControlled = await page.evaluate(() => Boolean(navigator.serviceWorker?.controller));
-
       await page.goto(base + flow.link, { waitUntil: "networkidle" });
       await page.screenshot({ path: path.join(outDir, `${run.tag}-${flow.name}-1-link.png`) });
       result.onboardingVisible = await page.locator(".onboarding-backdrop").count() > 0;
@@ -90,9 +109,9 @@ for (const run of runs) {
 
       await page.getByRole("button", { name: flow.action }).click();
       if (flow.setsPassword) {
-        await page.getByLabel("New password").waitFor({ timeout: 10000 });
+        await page.getByLabel("New password", { exact: true }).waitFor({ timeout: 10000 });
         await page.screenshot({ path: path.join(outDir, `${run.tag}-${flow.name}-2-form.png`) });
-        await page.getByLabel("New password").fill("qa-New-pass-123");
+        await page.getByLabel("New password", { exact: true }).fill("qa-New-pass-123");
         await page.getByLabel("Confirm new password").fill("qa-New-pass-123");
         await page.getByRole("button", { name: "Save new password" }).click();
       }
