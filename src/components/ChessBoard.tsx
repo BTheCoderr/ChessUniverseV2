@@ -9,6 +9,10 @@ type Props = {
   legalTargets: Square[];
   lastMove?: { from: Square; to: Square } | null;
   animatedMove?: { from: Square; to: Square } | null;
+  /** A second piece that slides at the same time: the rook when a king castles. */
+  companionMove?: { from: Square; to: Square } | null;
+  /** Squares a lesson hint points at. */
+  hintSquares?: ReadonlyArray<string>;
   onSquareClick: (square: Square) => void;
   onMoveAttempt?: (from: Square, to: Square) => void;
   disabled?: boolean;
@@ -71,11 +75,14 @@ export function ChessBoard({
   legalTargets,
   lastMove,
   animatedMove,
+  companionMove,
+  hintSquares,
   onSquareClick,
   onMoveAttempt,
   disabled,
   orientation = "w",
 }: Props) {
+  const slidingMoves = [animatedMove, companionMove].filter((move) => move != null);
   const pieceMap = new Map(pieces.map((p) => [p.square, p]));
   const displayedFiles = orientation === "b" ? [...files].reverse() : files;
   const dragFrom = useRef<Square | null>(null);
@@ -168,8 +175,10 @@ export function ChessBoard({
           const isSelected = selected === square;
           const isTarget = legalTargets.includes(square);
           const isLastMove = lastMove?.from === square || lastMove?.to === square;
-          const isAnimatedFrom = animatedMove?.from === square;
-          const isAnimatedTo = animatedMove?.to === square;
+          const isAnimatedFrom = slidingMoves.some((move) => move.from === square);
+          const slidingMove = slidingMoves.find((move) => move.to === square);
+          const isAnimatedTo = Boolean(slidingMove);
+          const isHint = hintSquares?.includes(square) ?? false;
           const pieceSrc = piece
             ? `/images/pieces/${piece.color}${piece.type.toUpperCase()}.svg`
             : "";
@@ -179,7 +188,7 @@ export function ChessBoard({
               key={square}
               type="button"
               data-square={square}
-              className={`square ${dark ? "dark" : "light"} ${isLastMove ? "last-move" : ""} ${isAnimatedFrom ? "ai-move-origin" : ""} ${isAnimatedTo ? "ai-move-destination" : ""} ${isSelected ? "selected" : ""} ${isTarget ? "target" : ""}`}
+              className={`square ${dark ? "dark" : "light"} ${isLastMove ? "last-move" : ""} ${isAnimatedFrom ? "ai-move-origin" : ""} ${isAnimatedTo ? "ai-move-destination" : ""} ${isHint ? "lesson-hint" : ""} ${isSelected ? "selected" : ""} ${isTarget ? "target" : ""}`}
               onClick={() => {
                 if (suppressClick.current) {
                   suppressClick.current = false;
@@ -193,7 +202,7 @@ export function ChessBoard({
                 }
               }}
               disabled={disabled}
-              aria-label={`${square}, ${piece ? `${piece.color === "w" ? "White" : "Black"} ${pieceName(piece.type)}` : "empty"}${isTarget ? ", legal move" : ""}${isLastMove ? ", last move" : ""}`}
+              aria-label={`${square}, ${piece ? `${piece.color === "w" ? "White" : "Black"} ${pieceName(piece.type)}` : "empty"}${isTarget ? ", legal move" : ""}${isLastMove ? ", last move" : ""}${isHint ? ", hint" : ""}`}
               aria-pressed={isSelected}
             >
               {piece ? (
@@ -204,7 +213,7 @@ export function ChessBoard({
                     dragVisual?.square === square ? "dragging-origin" : "",
                     isAnimatedTo ? "ai-piece-move" : "",
                   ].filter(Boolean).join(" ")}
-                  style={isAnimatedTo && animatedMove ? aiMoveStyle(animatedMove, orientation) : undefined}
+                  style={slidingMove ? aiMoveStyle(slidingMove, orientation) : undefined}
                   src={pieceSrc}
                   alt={`${piece.color === "w" ? "White" : "Black"} ${piece.type}`}
                   onPointerDown={(event) => beginDrag(event, square, pieceSrc)}

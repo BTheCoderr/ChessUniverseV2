@@ -1,50 +1,50 @@
 import type { Session } from "@supabase/supabase-js";
 import { famousGames } from "@/lib/famousGameData";
 import { mergeLegends as mergeFor, normalizeLegends as normalizeFor, medalCount, type LegendsProgress } from "@/lib/legendsMerge";
-import { readJson, writeJson } from "@/lib/storage";
+import { loadOwned, updateOwned, type OwnedRemote, type OwnedStoreOptions } from "@/lib/ownedStore";
+import { prefixedStorage } from "@/lib/storage";
 import { supabase } from "@/lib/supabase";
 
 export { awardLegendMedal, emptyLegendRecord, medalCount, type LegendMedal, type LegendRecord, type LegendsProgress } from "@/lib/legendsMerge";
 
-const KEY = "legends-progress-v1";
 const IDS = famousGames.map((g) => g.id);
-const normalizeLegends = (value: unknown) => normalizeFor(value, IDS);
-const mergeLegends = (a: unknown, b: unknown) => mergeFor(a, b, IDS);
+const normalize = (value: unknown) => normalizeFor(value, IDS);
+const merge = (a: LegendsProgress, b: LegendsProgress) => normalize(mergeFor(a, b, IDS));
+const same = (a: LegendsProgress, b: LegendsProgress) => JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
 
 export function totalMedals(progress: LegendsProgress) {
   return IDS.reduce((sum, id) => sum + medalCount(progress, id), 0);
 }
 
-async function remoteLegends(session: Session) {
-  if (!supabase) return null;
-  const { data } = await supabase.from("player_progress").select("legends_progress").eq("user_id", session.user.id).maybeSingle();
-  return (data as { legends_progress?: unknown } | null)?.legends_progress ?? {};
-}
-
-export async function loadLegendsProgress(session: Session | null): Promise<LegendsProgress> {
-  const local = await readJson<LegendsProgress>(KEY, {});
-  if (!session || !supabase) return normalizeLegends(local);
-  try {
-    const remote = await remoteLegends(session);
-    const merged = mergeLegends(local, remote);
-    await writeJson(KEY, merged);
-    return normalizeLegends(merged);
-  } catch {
-    return normalizeLegends(local);
-  }
-}
-
-export async function saveLegendsProgress(session: Session | null, progress: LegendsProgress) {
-  const local = await readJson<LegendsProgress>(KEY, {});
-  const merged = mergeLegends(progress, local);
-  await writeJson(KEY, merged);
-  if (!session || !supabase) return;
-  try {
-    const remote = await remoteLegends(session);
-    await supabase
+// player_progress.legends_progress is shared with the website's Legends medals.
+const remote: OwnedRemote<LegendsProgress> = {
+  async load(userId) {
+    const { data, error } = await supabase!.from("player_progress").select("legends_progress").eq("user_id", userId).maybeSingle();
+    if (error) return null;
+    return (data as { legends_progress?: LegendsProgress } | null)?.legends_progress ?? {};
+  },
+  async save(userId, value) {
+    // Re-read so medals for games this app version doesn't know about (from a newer website) are kept.
+    const { data, error: readError } = await supabase!.from("player_progress").select("legends_progress").eq("user_id", userId).maybeSingle();
+    if (readError) return false;
+    const current = (data as { legends_progress?: Record<string, unknown> } | null)?.legends_progress ?? {};
+    const { error } = await supabase!
       .from("player_progress")
-      .upsert({ user_id: session.user.id, legends_progress: mergeLegends(merged, remote), updated_at: new Date().toISOString() }, { onConflict: "user_id" });
-  } catch {
-    // Offline: local progress is kept and merged on the next successful load.
-  }
+      .upsert({ user_id: userId, legends_progress: { ...current, ...mergeFor(value, current, IDS) }, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    return !error;
+  },
+};
+
+function store(): OwnedStoreOptions<LegendsProgress> {
+  return { storage: prefixedStorage, key: "legends-progress-v2", remote: supabase ? remote : null, empty: () => normalize({}), normalize, merge, same };
+}
+
+/** This owner's medals on the device, merged with the account when signed in. */
+export async function loadLegendsProgress(session: Session | null): Promise<LegendsProgress> {
+  return (await loadOwned(store(), session?.user.id ?? null)).value;
+}
+
+/** Save medals/attempts for this owner and merge them into the account. */
+export async function saveLegendsProgress(session: Session | null, progress: LegendsProgress): Promise<LegendsProgress> {
+  return (await updateOwned(store(), session?.user.id ?? null, (current) => merge(current, progress))).value;
 }

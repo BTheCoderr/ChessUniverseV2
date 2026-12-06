@@ -415,6 +415,7 @@ export default function App() {
               onPractice={() => navigate("play")}
               onHistory={() => navigate("history")}
               onPuzzles={() => navigate("puzzles")}
+              userId={session?.user.id}
             />
           ) : null}
 

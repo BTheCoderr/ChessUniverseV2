@@ -126,8 +126,10 @@ export default function Legends() {
   const hero = heroColor(item);
   const expected = history[item.criticalPly];
 
+  // Medals belong to one owner (an account, or the guest on this device): start empty on every owner change.
   useEffect(() => {
     let live = true;
+    setProgress({});
     void loadLegendsProgress(session).then((p) => live && setProgress(p));
     return () => {
       live = false;

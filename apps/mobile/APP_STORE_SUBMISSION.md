@@ -42,8 +42,10 @@ PUZZLES
 • Hints, and an explanation when a move misses — and why the right one works
 
 ACADEMY
-• Short lessons on the center, king safety, calculation and endgames
-• Interactive piece lessons: play the move on a real board and learn why it works
+• Interactive lessons on the center, king safety, calculation and endgames
+• Watch an animated demonstration, then play the moves on the board yourself
+• Feedback on every wrong move, with hints when you are stuck
+• Piece-decision positions: find the move that does each piece's job, then learn why it works
 • Track your progress on this device or sync it to your account
 
 LEGENDS
@@ -120,7 +122,7 @@ Expect a low rating (the exact tier depends on how Apple scores user-generated c
 
 > Chess Universe is a chess game and training app. Its signature rule is that Black moves first.
 >
-> Without signing in, try: Practice (play the computer or two players on one device), Puzzles (play the move on the board; Show hint / Skip are available), Academy (open a lesson, mark it complete) and Legends (step through famous games).
+> Without signing in, try: Practice (play the computer or two players on one device), Puzzles (play the move on the board; Show hint / Skip are available), Academy (open a lesson, watch the demonstration, then solve its three exercises on the board; Show hint is available and the lesson completes itself after the last exercise) and Legends (step through famous games).
 >
 > To test accounts and online play, open SIGN IN on the home screen and use the demo account below. Online → Create Classic opens a table; a second account ([second demo account]) can join from another device. Report player / Block player are on the match screen.
 >
@@ -150,6 +152,9 @@ and are named `website-*.png`; **never upload those as iOS screenshots.**
 Verified captures from run `3ae4a50` (all 8 Maestro flows passed on iPhone 16 Pro Max, iOS 26.2):
 `iphone-6.9-native-02-practice-vs-computer.png`, `-04b-puzzle-solved.png`, `-06-legends-replay.png`,
 `-05-academy-lesson.png`, `-01-home.png` (and the `ipad-13-native-*` equivalents at 2064 × 2752).
+The Academy capture in that run shows the 1.0 (4) reading cards. Builds from the interactive Academy
+must use the `-05-academy-lesson.png` (exercise with feedback and hint), `-05a-academy-demonstration.png`
+or `-05b-academy-lesson-complete.png` captures from a run of that commit instead.
 The QA build had no Supabase secrets, so Account shows "Online services unavailable" and Online is
 signed-out — add repository secrets `EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_ANON_KEY` and run
 `apps/mobile/.maestro/optional/09-online-signed-in.yaml` with a disposable account for signed-in shots.

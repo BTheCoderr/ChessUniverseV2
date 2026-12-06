@@ -22,6 +22,8 @@ export type SquareA11yState = {
   target?: boolean;
   lastMove?: boolean;
   check?: boolean;
+  /** Square highlighted by a lesson hint. */
+  hint?: boolean;
 };
 
 /** e.g. "e4, White knight, selected" or "d5, empty, legal move". */
@@ -31,6 +33,7 @@ export function squareAccessibilityLabel(square: string, piece: A11yPiece | null
   if (state.selected) parts.push("selected");
   if (state.target) parts.push(piece ? "capture available" : "legal move");
   if (state.lastMove) parts.push("last move");
+  if (state.hint) parts.push("hint");
   return parts.join(", ");
 }
 

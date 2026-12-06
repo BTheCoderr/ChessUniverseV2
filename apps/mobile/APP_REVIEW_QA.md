@@ -21,7 +21,9 @@ application.
 Test with **disposable accounts only**, not the review account or a real player:
 
 1. Create and confirm a test account, then sign in.
-2. Complete an Academy lesson and a puzzle; confirm progress is saved.
+2. Complete an Academy lesson by solving its three exercises on the board (there is
+   no "mark complete" button) and solve a puzzle; confirm progress is saved, is still
+   there after relaunching, and is not shown after signing out or to a second account.
 3. Open Account, select Delete my account, and press **Cancel**; the account
    must remain signed in and usable.
 4. Disconnect network and attempt deletion; the app must show an error and
@@ -44,7 +46,7 @@ Begin the recording by launching the installed app. Show:
 
 - Home navigation and Practice with actual chess moves
 - Puzzles, explanation of an incorrect move, and a correct solution
-- Academy lesson and progress tracking
+- Academy lesson: demonstration, a wrong move with feedback, a hint, and completing the exercises
 - Legends and My Games
 - Account creation, confirmation, sign-in, and account deletion
 - Online Classic and Battle creation/join flows with two disposable accounts

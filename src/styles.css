@@ -6841,3 +6841,182 @@ a.auth-confirm-secondary { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .auth-confirm-spinner { animation: none; } }
 .auth-confirm-footer { margin: 0; color: var(--muted); font-size: 13px; }
 .auth-confirm-footer a { color: var(--accent); }
+
+/* Guided lessons: demonstration, exercises, hints (shared curriculum with the iOS app) */
+.guided-lessons {
+  display: grid;
+  gap: 18px;
+}
+
+.guided-save-note {
+  margin-top: 8px !important;
+  color: #D9B878 !important;
+  font-size: 12px;
+}
+
+.academy-card-picker.guided-picker {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.guided-stage-tabs {
+  padding-bottom: 0;
+}
+
+.guided-stage-tabs button {
+  padding: 9px 14px;
+  font-size: 11px;
+}
+
+.guided-panel h2 {
+  margin: 6px 0 8px;
+}
+
+.guided-panel .academy-concept-card strong,
+.guided-panel .academy-explanation strong {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.guided-panel .academy-concept-card span,
+.guided-panel .academy-explanation span,
+.guided-feedback span {
+  color: #E0E6F1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.guided-objectives {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #E0E6F1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.guided-objectives li::marker {
+  color: var(--accent);
+}
+
+.guided-panel .guided-rule {
+  margin-top: 6px;
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.guided-exercise-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.guided-exercise-tabs button {
+  min-width: 44px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #0B1930;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.guided-exercise-tabs button.active {
+  border-color: var(--accent);
+  background: #192B45;
+  color: var(--accent);
+}
+
+.guided-side-chip {
+  margin-left: auto;
+  border: 1px solid #957343;
+  border-radius: 999px;
+  background: #162943;
+  color: var(--accent);
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.guided-feedback {
+  display: grid;
+  gap: 4px;
+  border: 1px solid #84525A;
+  border-radius: 12px;
+  background: #302125;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.guided-feedback.correct {
+  border-color: #B88A44;
+  background: #192C38;
+}
+
+.guided-feedback strong {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.guided-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.guided-actions .secondary-action:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.guided-panel > .primary-action,
+.guided-complete .primary-action {
+  width: 100%;
+}
+
+.guided-complete {
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  background: #162943;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.guided-complete h3 {
+  margin: 6px 0;
+  font-size: 22px;
+}
+
+.guided-complete p {
+  margin: 0 0 12px;
+  color: #E0E6F1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.square.lesson-hint {
+  box-shadow: inset 0 0 0 5px var(--accent);
+}
+
+@media (max-width: 1050px) {
+  .academy-card-picker.guided-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .academy-card-picker.guided-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-card-picker.guided-picker button {
+    min-height: 0;
+  }
+}

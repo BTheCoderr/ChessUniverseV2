@@ -9,7 +9,7 @@ Submitted build: 0.1.0 (2), rejection dated October 30, 2026
 
 - Practice: Black moves first against a paced built-in opponent, or play local pass-and-play chess. **Not the web Stockfish engine.**
 - Puzzles: move-on-board tactical exercises, explanations and saved progress.
-- Academy: guided lessons and completion tracking.
+- Academy: four interactive lessons. Each has learning objectives, an animated demonstration and three on-board exercises with move validation, wrong-move feedback and hints. A lesson is completed only by solving its exercises; progress is saved per account on the device and synced to the signed-in account.
 - Legends: historical chess game replay and lessons.
 - Online: Classic and Battle Chess with game creation, private invites, timed/untimed games, rematches, resignations and draws. Requires a Chess Universe account and configured Supabase services.
 - My Games: signed-in game history and replay.

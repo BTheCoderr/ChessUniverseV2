@@ -17,7 +17,7 @@ Chess Universe lets players practice chess, solve puzzles with explanations, com
 ## Features actually present in the Expo iOS source
 - Native chess Practice against a paced local opponent with difficulty choices (not the website Stockfish engine).
 - Tactics puzzles with interactive move input and explanations.
-- Chess Academy lessons with completion tracking and account sync.
+- Interactive Chess Academy lessons: animated demonstrations, on-board exercises with move validation, feedback and hints, and completion tracking with account sync.
 - Famous historical game replays and study notes in Legends.
 - Online Classic and Battle Chess games, private invites, clocks, draws, resignation and rematches.
 - Signed-in My Games history and replay.
