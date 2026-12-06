@@ -3,7 +3,10 @@
   publish = "dist"
   # Save Netlify build credits: skip builds when a commit only touches the
   # native app, CI, docs or QA captures. (exit 0 = skip, exit 1 = build)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public index.html package.json package-lock.json vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json tailwind.config.js netlify.toml scripts/verify-pwa.mjs views"
+  # Any other exit code fails the deploy, so a missing previous commit must
+  # end in a build rather than an error. Production's last successful commit
+  # is not always in Netlify's shallow clone.
+  ignore = "git cat-file -e \"$CACHED_COMMIT_REF^{commit}\" 2>/dev/null || GIT_TERMINAL_PROMPT=0 git fetch --depth=100 origin \"$CACHED_COMMIT_REF\"; git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- src public index.html package.json package-lock.json vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json tailwind.config.js netlify.toml scripts/verify-pwa.mjs views || exit 1"
 
 [build.environment]
   NODE_VERSION = "24"
