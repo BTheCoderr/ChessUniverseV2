@@ -101,3 +101,19 @@ test("website no longer ships the lime-green banner", () => {
   assert.doesNotMatch(read("src/components/AboutPage.tsx"), /chess-universe-banner/);
   assert.match(read("src/components/AboutPage.tsx"), /\/brand\/og-image\.jpg/);
 });
+
+test("no legacy lime brand assets remain in the website or native asset sources", async () => {
+  const { readdirSync, statSync } = await import("node:fs");
+  assert.ok(!existsSync(new URL("../public/pwa-icon.svg", import.meta.url)), "lime PWA icon removed");
+  assert.ok(!existsSync(new URL("../assets/logo.svg", import.meta.url)), "lime Capacitor logo removed");
+  assert.ok(existsSync(new URL("../assets/logo.png", import.meta.url)), "gold knight Capacitor logo present");
+  const walk = (dir) => readdirSync(new URL(`../${dir}`, import.meta.url)).flatMap((name) => {
+    const rel = `${dir}/${name}`;
+    return statSync(new URL(`../${rel}`, import.meta.url)).isDirectory() ? walk(rel) : [rel];
+  });
+  for (const file of [...walk("public"), ...walk("src"), "index.html", ...walk("supabase/templates")]) {
+    if (!/\.(svg|css|html|tsx?|json|webmanifest)$/.test(file)) continue;
+    assert.doesNotMatch(read(file), /#(?:d7ff4a|0b0e0f)\b/i, `${file} contains legacy lime/charcoal`);
+  }
+  assert.match(read("scripts/sync-brand-icons.py"), /"assets\/logo\.png": 1024/);
+});
