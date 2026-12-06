@@ -37,17 +37,19 @@ PRACTICE
 • Untimed, 10 minute, 5+3 and 3+2 clocks, undo and board flip
 
 PUZZLES
-• 20 hand-picked tactics: checkmates, forks, promotions, defense and more
+• 32 hand-picked tactics: checkmates, forks, skewers, discovered attacks, promotions and more
 • Play the answer directly on the board
 • Hints, and an explanation when a move misses — and why the right one works
 
 ACADEMY
 • Short lessons on the center, king safety, calculation and endgames
+• Interactive piece lessons: play the move on a real board and learn why it works
 • Track your progress on this device or sync it to your account
 
 LEGENDS
-• Step through famous games by Morphy, Anderssen, Fischer and more
-• Learn the key idea behind each masterpiece
+• 10 famous games, from Greco (1620) and Morphy to Fischer and Deep Blue vs Kasparov
+• Replay them, find the move that made them famous, play the winner's moves yourself, or take over at the turning point against the computer
+• Earn medals that sync with your account
 
 ONLINE
 • Classic and Battle Chess games against other players

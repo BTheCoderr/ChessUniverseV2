@@ -12,3 +12,26 @@ name: 05-academy
 - tapOn:
     id: "lesson-complete-board-basics"
 - assertVisible: "Completed ✓"
+# Interactive piece-decision lesson
+- scrollUntilVisible:
+    element:
+      id: "lesson-queen-joins-attack"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "lesson-queen-joins-attack"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-h5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: 05b-academy-play-the-move

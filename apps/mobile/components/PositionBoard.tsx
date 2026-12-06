@@ -8,9 +8,9 @@ import { matchExpectedMove } from "@/lib/puzzleMove";
 
 const files = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 
-type Props = { fen: string; expectedMove: string; onCorrect: () => void; onWrong: () => void; locked?: boolean };
+type Props = { fen: string; expectedMove: string; onCorrect: () => void; onWrong: () => void; locked?: boolean; /** Side shown at the bottom (default White). */ orientation?: "w" | "b" };
 
-export function PositionBoard({ fen, expectedMove, onCorrect, onWrong, locked = false }: Props) {
+export function PositionBoard({ fen, expectedMove, onCorrect, onWrong, locked = false, orientation = "w" }: Props) {
   const { width } = useWindowDimensions();
   const size = Math.min(width - 44, 500);
   const [game, setGame] = useState(() => new Chess(fen));
@@ -35,7 +35,9 @@ export function PositionBoard({ fen, expectedMove, onCorrect, onWrong, locked = 
     setGame(next); setSelected(null); onCorrect();
   };
 
-  return <View style={[styles.board, { width: size, height: size }]}>{Array.from({ length: 8 }, (_, row) => 8 - row).flatMap((rank, row) => files.map((file, col) => {
+  const ranks = orientation === "b" ? [1, 2, 3, 4, 5, 6, 7, 8] : [8, 7, 6, 5, 4, 3, 2, 1];
+  const columns = orientation === "b" ? [...files].reverse() : files;
+  return <View style={[styles.board, { width: size, height: size }]}>{ranks.flatMap((rank, row) => columns.map((file, col) => {
     const square = `${file}${rank}` as Square;
     const piece = game.get(square);
     const dark = (row + col) % 2 === 1;

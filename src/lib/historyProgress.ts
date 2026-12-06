@@ -1,4 +1,4 @@
-import type { FamousGame } from "./famousGames";
+import { FAMOUS_GAME_IDS, type FamousGame } from "./famousGameData.ts";
 
 export type HistoryMedal = "replay" | "historical" | "rewrite";
 
@@ -14,11 +14,9 @@ export type HistoryProgress = Record<FamousGame["id"], LegendProgress>;
 export const HISTORY_PROGRESS_KEY = "chess-universe-legends-progress-v1";
 
 export function emptyHistoryProgress(): HistoryProgress {
-  return {
-    opera: { replay: false, historical: false, rewrite: false, attempts: 0 },
-    immortal: { replay: false, historical: false, rewrite: false, attempts: 0 },
-    century: { replay: false, historical: false, rewrite: false, attempts: 0 },
-  };
+  return Object.fromEntries(
+    FAMOUS_GAME_IDS.map((id) => [id, { replay: false, historical: false, rewrite: false, attempts: 0 }])
+  ) as HistoryProgress;
 }
 
 export function normalizeHistoryProgress(value: unknown): HistoryProgress {
