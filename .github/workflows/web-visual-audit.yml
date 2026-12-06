@@ -10,7 +10,7 @@ on:
         default: "production=https://chessuniverse.netlify.app"
   push:
     branches: ["qa/visual-audit**"]
-    paths: [".github/workflows/web-visual-audit.yml", "scripts/qa/web-visual-audit.mjs"]
+    paths: [".github/workflows/web-visual-audit.yml", "scripts/qa/web-visual-audit.mjs", "scripts/qa/auth-link-flow.mjs"]
 
 permissions:
   contents: write
@@ -24,12 +24,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium webkit
       - name: Audit
         env:
           SITES: ${{ inputs.sites || 'production=https://chessuniverse.netlify.app,preview63=https://deploy-preview-63--chessuniverse.netlify.app' }}
           OUT_DIR: audit
         run: node scripts/qa/web-visual-audit.mjs
+      - name: Email links end to end (iPhone WebKit + Chromium, Supabase mocked)
+        if: always()
+        env:
+          SITES: ${{ inputs.sites || 'production=https://chessuniverse.netlify.app' }}
+        run: |
+          status=0
+          for pair in ${SITES//,/ }; do
+            label="${pair%%=*}"; url="${pair#*=}"
+            BASE="$url" OUT_DIR="audit/auth-link-flow/$label" node scripts/qa/auth-link-flow.mjs || status=1
+          done
+          exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:

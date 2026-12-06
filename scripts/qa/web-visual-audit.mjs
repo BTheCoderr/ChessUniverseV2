@@ -30,6 +30,7 @@ const URL_PAGES = [
   ["privacy", "/privacy"],
   ["auth-confirm-error", "/auth/confirm?token_hash=audit&type=bogus"],
   ["auth-confirm-ready", "/auth/confirm?token_hash=audit&type=email&flow=signup"],
+  ["auth-confirm-recovery", "/auth/confirm?token_hash=audit&type=recovery"],
 ];
 const HOME_BUTTONS = [
   ["practice", "Play now"],
@@ -121,7 +122,21 @@ for (const { label, base } of sites) {
       });
     }
     for (const [name, p] of URL_PAGES) {
-      await tryStep(name, async () => { await page.goto(base + p, { waitUntil: "networkidle" }); await shot(name); });
+      await tryStep(name, async () => {
+        await page.goto(base + p, { waitUntil: "networkidle" });
+        await shot(name);
+        // Email links are opened after the service worker controls the site (home + reload above),
+        // which is exactly the phone case: they must show the confirmation page, never onboarding,
+        // and must keep the token in the URL until the person taps Continue.
+        if (name.startsWith("auth-confirm")) {
+          siteReport.checks[`${name}_${vp.tag}`] = await page.evaluate(() => ({
+            onboarding: Boolean(document.querySelector(".onboarding-backdrop")),
+            tokenKept: new URL(location.href).searchParams.get("token_hash") === "audit",
+            path: location.pathname,
+            heading: document.querySelector("h1")?.textContent?.trim() ?? null,
+          }));
+        }
+      });
     }
     await context.close();
   }

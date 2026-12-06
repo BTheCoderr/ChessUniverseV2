@@ -6,6 +6,7 @@ import { Chess, type Square } from "chess.js";
 import { aiLevels, chooseAiMove, type AiLevel } from "@/lib/ai";
 import { clockPresets, formatClock } from "@/lib/clock";
 import { createUniverseGame, replayUniverseMoves } from "@/lib/chess";
+import { computerShouldMove, movesAfterUndo, practiceResult, resultLabel } from "@/lib/practiceRules";
 import { squareAccessibilityLabel, squareTestId } from "@/lib/boardA11y";
 
 const whiteFiles=["a","b","c","d","e","f","g","h"] as const;
@@ -25,12 +26,17 @@ export function PracticeGame(){
  useEffect(()=>{if(!preset.seconds||game.isGameOver())return;const id=setInterval(()=>{if(game.turn()==="w")setWhiteTime(t=>Math.max(0,t-1));else setBlackTime(t=>Math.max(0,t-1));},1000);return()=>clearInterval(id)},[game,thinking,preset.seconds]);
  useEffect(()=>{if((whiteTime===0||blackTime===0)&&preset.seconds){if(aiTimer.current)clearTimeout(aiTimer.current);setThinking(false)}},[whiteTime,blackTime,preset.seconds]);
  const clone=(g:Chess)=>replayUniverseMoves(g.history({verbose:true}));
- const playAi=(position:Chess)=>{if(position.isGameOver()||(preset.seconds>0&&whiteTime===0))return;setThinking(true);aiTimer.current=setTimeout(()=>{const next=clone(position);const move=chooseAiMove(next,level);if(move){next.move(move);if(preset.increment)setWhiteTime(t=>t+preset.increment)}setGame(next);setThinking(false);void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)},current.delay)};
- const finishPlayerMove=(from:Square,to:Square,piece:"q"|"r"|"b"|"n"="q")=>{const next=clone(game);try{const mover=game.turn();next.move({from,to,promotion:piece});if(preset.increment){if(mover==="w")setWhiteTime(t=>t+preset.increment);else setBlackTime(t=>t+preset.increment)}setGame(next);setSelected(null);setPromotion(null);void Haptics.selectionAsync();if(mode==="ai"&&mover==="b")playAi(next)}catch{setSelected(null);setPromotion(null)}};
+
+ const result=practiceResult(game,{white:whiteTime,black:blackTime,timed:preset.seconds>0});
+ // The computer's turn is scheduled from state, not from the player's tap, so it always resumes:
+ // after a move, after Undo round (even from a finished game), after switching mode or level.
+ // A pending move is cancelled whenever the position changes, so stale timers can never play.
+ useEffect(()=>{if(!computerShouldMove(game,mode,result,false))return;setThinking(true);const position=game;const id=setTimeout(()=>{const next=clone(position);const move=chooseAiMove(next,level);if(move){next.move(move);if(preset.increment)setWhiteTime(t=>t+preset.increment)}setGame(next);setThinking(false);void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)},current.delay);aiTimer.current=id;return()=>{clearTimeout(id);if(aiTimer.current===id)aiTimer.current=null;setThinking(false)}},[game,mode,level,result.kind]);
+ const finishPlayerMove=(from:Square,to:Square,piece:"q"|"r"|"b"|"n"="q")=>{const next=clone(game);try{const mover=game.turn();next.move({from,to,promotion:piece});if(preset.increment){if(mover==="w")setWhiteTime(t=>t+preset.increment);else setBlackTime(t=>t+preset.increment)}setGame(next);setSelected(null);setPromotion(null);void Haptics.selectionAsync();}catch{setSelected(null);setPromotion(null)}};
  const tap=(sq:Square)=>{if(thinking||game.isGameOver()||(mode==="ai"&&game.turn()!=="b")||(preset.seconds>0&&(game.turn()==="w"?whiteTime:blackTime)===0))return;const playerColor=mode==="ai"?"b":game.turn();const piece=game.get(sq);if(!selected){if(piece?.color===playerColor)setSelected(sq);return}if(piece?.color===playerColor){setSelected(sq);return}if(!targets.has(sq)){setSelected(null);return}const moving=game.get(selected);if(moving?.type==="p"&&(sq.endsWith(moving.color==="w"?"8":"1"))){setPromotion({from:selected,to:sq});return}finishPlayerMove(selected,sq)};
- const undoRound=()=>{const plies=mode==="local"?1:(thinking?1:2);if(game.history().length<plies)return;if(aiTimer.current)clearTimeout(aiTimer.current);setThinking(false);const moves=game.history({verbose:true}).slice(0,-plies);const next=replayUniverseMoves(moves);setGame(next);setSelected(null)};
+ const undoRound=()=>{const keep=movesAfterUndo(game.history({verbose:true}),mode);if(!keep)return;if(aiTimer.current)clearTimeout(aiTimer.current);aiTimer.current=null;setThinking(false);setSelected(null);setPromotion(null);setGame(replayUniverseMoves(keep))};
  const files=flipped?blackFiles:whiteFiles;const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];const history=game.history({verbose:true});const last=history.at(-1);
- const timeout=preset.seconds&&(whiteTime===0||blackTime===0);const status=timeout?(whiteTime===0?"Time — Black wins":"Time — White wins"):game.isCheckmate()?`Checkmate — ${game.turn()==="w"?"Black":"White"} wins`:game.isDraw()?"Draw":thinking?`${current.label} is thinking…`:`${game.turn()==="b"?"Black":"White"} to move${game.inCheck()?" — check":""}`;
+ const status=resultLabel(result)??(thinking?`${current.label} is thinking…`:`${game.turn()==="b"?"Black":"White"} to move${game.inCheck()?" — check":""}`);
  return <View>
   <Text style={styles.label}>GAME MODE</Text>
   <View style={styles.modeRow}>
