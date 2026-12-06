@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="supported-color-schemes" content="dark light">
+<title>Reset your Chess Universe password</title>
+</head>
+<body style="margin:0;padding:0;background-color:#08152D;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#08152D;">Choose a new password for your Chess Universe account.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08152D;">
+  <tr>
+    <td align="center" style="padding:32px 14px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:#11233F;border:1px solid #2F4563;border-radius:20px;">
+        <tr>
+          <td align="center" style="padding:34px 28px 8px;">
+            <img src="https://chessuniverse.netlify.app/brand/knight-icon-192.png" width="84" height="84" alt="Chess Universe gold knight" style="display:block;border:0;border-radius:20px;">
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:10px 28px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;color:#F2C064;">CHESS UNIVERSE</td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:10px 28px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;line-height:34px;font-weight:800;color:#F9F3E8;">Reset your password</td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:14px 28px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;color:#E0E6F1;">We received a request to reset the password for <strong style="color:#F9F3E8;">{{ .Email }}</strong>.</td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:26px 28px 6px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#F2C064" style="border-radius:14px;">
+                  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery" target="_blank" style="display:inline-block;padding:15px 30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;color:#08152D;text-decoration:none;border-radius:14px;">Choose a new password</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:14px 28px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:21px;color:#A6B7CB;">After saving your new password, sign in again in the Chess Universe app or website.</td>
+        </tr>
+        <tr>
+          <td style="padding:22px 28px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#A6B7CB;">
+            Button not working? Copy this link into your browser:<br>
+            <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery" target="_blank" style="color:#F2C064;word-break:break-all;">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:22px 28px 30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#A6B7CB;border-bottom:0;">If you didn't ask to reset your password, you can ignore this email. Your password won't change.</td>
+        </tr>
+      </table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+        <tr>
+          <td align="center" style="padding:18px 14px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#71859F;">
+            Chess Universe · Classic strategy. New worlds.<br>
+            <a href="https://chessuniverse.netlify.app/support" target="_blank" style="color:#A6B7CB;">Support</a> · <a href="https://chessuniverse.netlify.app/privacy" target="_blank" style="color:#A6B7CB;">Privacy</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
