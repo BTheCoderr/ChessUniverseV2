@@ -125,9 +125,11 @@ test("the Netlify ignore script can only skip or build", () => {
     encoding: "utf8",
     timeout: 20000,
   });
-  assert.equal(run("HEAD").status, 0, "unchanged site files skip the build");
+  assert.equal(run("HEAD").status, 1, "the same commit is not proof that production already has this site");
   const missing = run("deadbeefdeadbeefdeadbeefdeadbeefdeadbeef");
   assert.equal(missing.status, 1, "a missing cached commit builds instead of failing the deploy");
+  const parent = spawnSync("git", ["rev-parse", "HEAD^"], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.equal(run(parent.stdout.trim()).status, 1, "a site change against the previous commit builds");
 });
 
 const TEMPLATES = {
