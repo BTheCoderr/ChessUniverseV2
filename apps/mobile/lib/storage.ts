@@ -15,6 +15,16 @@ export async function writeJson<T>(key: string, value: T) {
   await AsyncStorage.setItem(`${PREFIX}${key}`, JSON.stringify(value));
 }
 
+/**
+ * String-level access for modules that own their JSON format (guided Academy
+ * progress). Shares the app prefix, so clearStoredData() covers these keys.
+ */
+export const prefixedStorage = {
+  getItem: (key: string) => AsyncStorage.getItem(`${PREFIX}${key}`),
+  setItem: (key: string, value: string) => AsyncStorage.setItem(`${PREFIX}${key}`, value),
+  removeItem: (key: string) => AsyncStorage.removeItem(`${PREFIX}${key}`),
+};
+
 export async function removeStored(key: string) {
   await AsyncStorage.removeItem(`${PREFIX}${key}`);
 }

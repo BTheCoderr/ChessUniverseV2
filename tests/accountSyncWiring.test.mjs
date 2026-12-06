@@ -46,5 +46,7 @@ test("sound and haptic preference sync remains optional and signed-in only", asy
   const practice = await source("src/components/LocalGame.tsx");
   assert.match(practice, /select\("preferences"\)/);
   assert.match(practice, /normalizeFeedbackSettings/);
-  assert.match(practice, /preferences: \{ feedback: next \}/);
+  // The preferences object also holds Academy progress: change one key, never replace the object.
+  assert.match(practice, /updatePlayerPreferences\(userId, \{ feedback: next \}\)/);
+  assert.doesNotMatch(practice, /preferences: \{ feedback: next \}/);
 });

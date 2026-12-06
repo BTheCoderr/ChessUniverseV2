@@ -175,7 +175,7 @@ export function LegalPage({ kind, onBack, onNavigate }: Props) {
             </li>
             <li>
               <strong>Synced progress.</strong> Puzzle progress, Legends progress, Chess Academy
-              progress from the iOS app, app preferences such as sound and haptics, and completed
+              guided-lesson progress from the website and the iOS app, app preferences such as sound and haptics, and completed
               Practice games in your My Games library (mode, difficulty, time control, result, and moves).
             </li>
           </ul>

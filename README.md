@@ -64,6 +64,7 @@ The result is one app that supports offline play, serious online state, alternat
 - Timed and untimed Practice
 - Pause/resume, undo, move history, drag controls, sound, and haptics
 - Interactive Chess Academy with piece-decision boards, guided openings, strategy/tactics instruction, and opponent-plan explanations
+- Guided lessons shared with the native iOS app: learning objectives, an animated Black-first demonstration, on-board exercises with move validation, wrong-move feedback and hints. Lessons complete only when every exercise is solved; progress is stored per account in the browser and synced through Supabase (`src/lib/academyTutorial*.ts`, mirrored to iOS by `scripts/sync-mobile-academy.mjs`)
 - Six-question knowledge-based Academy placement that recommends Beginner, Developing, or Intermediate learning paths
 - Academy Dashboard with overall progress, 7-day learning activity, reviews due, weak concepts, course-by-course completion, and a recommended next lesson
 - Local Academy progress export/import/reset so learners can back up or move their JSON progress without touching saved games or online data

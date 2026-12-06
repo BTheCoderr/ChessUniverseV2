@@ -6,6 +6,7 @@ on:
     paths:
       - "apps/mobile/**"
       - "src/lib/puzzles.ts"
+      - "src/lib/academyTutorial*.ts"
       - "scripts/sync-mobile-*.mjs"
       - "supabase/functions/online-game/rules.mjs"
       - ".github/workflows/mobile-ci.yml"
@@ -14,6 +15,7 @@ on:
     paths:
       - "apps/mobile/**"
       - "src/lib/puzzles.ts"
+      - "src/lib/academyTutorial*.ts"
       - "scripts/sync-mobile-*.mjs"
       - "supabase/functions/online-game/rules.mjs"
       - ".github/workflows/mobile-ci.yml"
@@ -39,6 +41,8 @@ jobs:
       - run: node scripts/sync-mobile-chess-pieces.mjs --check
         working-directory: .
       - run: node scripts/sync-mobile-puzzles.mjs --check
+        working-directory: .
+      - run: node scripts/sync-mobile-academy.mjs --check
         working-directory: .
       - run: npm ci
       - run: npm run typecheck

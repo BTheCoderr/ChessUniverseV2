@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { clearGuidedLessonProgress } from "../lib/academyTutorialStore";
 import { clearLocalPlayerData } from "../lib/localPlayerData";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { rankForRating } from "../lib/progression";
@@ -132,6 +133,7 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
       }
 
       clearLocalPlayerData();
+      await clearGuidedLessonProgress(session.user.id);
       await client.auth.signOut({ scope: "local" });
       setDeleting(false);
     };
