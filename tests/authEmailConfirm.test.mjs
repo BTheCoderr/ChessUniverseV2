@@ -112,9 +112,8 @@ test("/auth/confirm renders a standalone page that verifies only after a tap", (
   assert.match(ignore, /^\s*exit 0$/m);
   assert.match(ignore, /^\s*exit 1$/m);
   assert.match(read("vite.config.ts"), /importScripts: \["\/sw-auth-reload\.js"\]/);
-  assert.match(read("public/sw-auth-reload.js"), /\/auth\/confirm/);
-  assert.match(read("public/sw-auth-reload.js"), /auth-confirm-ping/);
-  assert.match(read("public/sw-auth-reload.js"), /if \(!current\) await client\.navigate\(client\.url\)/);
+  assert.match(read("public/sw-auth-reload.js"), /navigateFallbackDenylist/);
+  assert.doesNotMatch(read("public/sw-auth-reload.js"), /navigate\(/);
   assert.match(read("index.html"), /auth-confirm-current/);
 });
 
