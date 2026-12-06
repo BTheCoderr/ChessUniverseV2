@@ -26,6 +26,8 @@ PNG_TARGETS = {
     "public/brand/apple-touch-icon.png": 180,
     "apps/mobile/assets/logo-mark.png": 256,
     "apps/mobile/assets/icon.png": 1024,
+    # Source for `npm run mobile:assets` (@capacitor/assets) — replaces the old lime logo.svg.
+    "assets/logo.png": 1024,
 }
 JPG_TARGETS = {
     "public/brand/knight-emblem-160.jpg": 160,

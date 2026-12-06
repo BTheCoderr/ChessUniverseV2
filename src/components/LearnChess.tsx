@@ -7,6 +7,7 @@ import { EndgameSchool } from "./EndgameSchool";
 import { AdaptiveReview } from "./AdaptiveReview";
 import { AcademyDashboard } from "./AcademyDashboard";
 import { AcademyPlacement } from "./AcademyPlacement";
+import { GuidedLessons } from "./GuidedLessons";
 import { recordReviewAttempt } from "../lib/academyReview";
 import { ACADEMY_POSITIONS, academyMoveParts } from "../lib/academyLessons";
 import { OPENING_BRANCHES, OPENING_LESSONS, openingMoveParts } from "../lib/openingLessons";
@@ -21,13 +22,15 @@ import {
 type PieceType = "p" | "n" | "b" | "r" | "q" | "k";
 type BoardPiece = { square: Square; type: string; color: "w" | "b" };
 
-type AcademyLesson = "dashboard" | "placement" | "pieces" | "decisions" | "schools" | "responses" | "endgames" | "review" | "openings" | "strategy" | "universe";
+type AcademyLesson = "dashboard" | "placement" | "guided" | "pieces" | "decisions" | "schools" | "responses" | "endgames" | "review" | "openings" | "strategy" | "universe";
 
 type Props = {
   onPractice: () => void;
   onHistory: () => void;
   onPuzzles: () => void;
   onBack: () => void;
+  /** Signed-in account, used to sync guided lesson progress. */
+  userId?: string;
 };
 
 type PieceLesson = {
@@ -149,7 +152,7 @@ function standardPieces() {
   return boardPieces(new Chess());
 }
 
-export function LearnChess({ onPractice, onHistory, onPuzzles, onBack }: Props) {
+export function LearnChess({ onPractice, onHistory, onPuzzles, onBack, userId }: Props) {
   const [lesson, setLesson] = useState<AcademyLesson>("dashboard");
 
   const [pieceIndex, setPieceIndex] = useState(0);
@@ -386,6 +389,7 @@ export function LearnChess({ onPractice, onHistory, onPuzzles, onBack }: Props) 
       <div className="academy-tabs academy-tabs-expanded" aria-label="Chess Academy sections">
         <button className={lesson === "dashboard" ? "active" : ""} onClick={() => goToLesson("dashboard")}>Dashboard</button>
         <button className={lesson === "placement" ? "active" : ""} onClick={() => goToLesson("placement")}>Placement</button>
+        <button className={lesson === "guided" ? "active" : ""} onClick={() => goToLesson("guided")}>Guided lessons</button>
         <button className={lesson === "pieces" ? "active" : ""} onClick={() => goToLesson("pieces")}>1 · Piece basics</button>
         <button className={lesson === "decisions" ? "active" : ""} onClick={() => goToLesson("decisions")}>2 · Piece decisions</button>
         <button className={lesson === "schools" ? "active" : ""} onClick={() => goToLesson("schools")}>3 · Piece Schools</button>
@@ -411,6 +415,8 @@ export function LearnChess({ onPractice, onHistory, onPuzzles, onBack }: Props) 
           onPlacementChange={() => undefined}
         />
       ) : null}
+
+      {lesson === "guided" ? <GuidedLessons userId={userId} /> : null}
 
       {lesson === "pieces" ? (
         <div className="learn-layout">

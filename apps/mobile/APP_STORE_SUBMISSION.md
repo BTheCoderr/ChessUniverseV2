@@ -37,17 +37,21 @@ PRACTICE
 • Untimed, 10 minute, 5+3 and 3+2 clocks, undo and board flip
 
 PUZZLES
-• 20 hand-picked tactics: checkmates, forks, promotions, defense and more
+• 32 hand-picked tactics: checkmates, forks, skewers, discovered attacks, promotions and more
 • Play the answer directly on the board
 • Hints, and an explanation when a move misses — and why the right one works
 
 ACADEMY
-• Short lessons on the center, king safety, calculation and endgames
+• Interactive lessons on the center, king safety, calculation and endgames
+• Watch an animated demonstration, then play the moves on the board yourself
+• Feedback on every wrong move, with hints when you are stuck
+• Piece-decision positions: find the move that does each piece's job, then learn why it works
 • Track your progress on this device or sync it to your account
 
 LEGENDS
-• Step through famous games by Morphy, Anderssen, Fischer and more
-• Learn the key idea behind each masterpiece
+• 10 famous games, from Greco (1620) and Morphy to Fischer and Deep Blue vs Kasparov
+• Replay them, find the move that made them famous, play the winner's moves yourself, or take over at the turning point against the computer
+• Earn medals that sync with your account
 
 ONLINE
 • Classic and Battle Chess games against other players
@@ -118,7 +122,7 @@ Expect a low rating (the exact tier depends on how Apple scores user-generated c
 
 > Chess Universe is a chess game and training app. Its signature rule is that Black moves first.
 >
-> Without signing in, try: Practice (play the computer or two players on one device), Puzzles (play the move on the board; Show hint / Skip are available), Academy (open a lesson, mark it complete) and Legends (step through famous games).
+> Without signing in, try: Practice (play the computer or two players on one device), Puzzles (play the move on the board; Show hint / Skip are available), Academy (open a lesson, watch the demonstration, then solve its three exercises on the board; Show hint is available and the lesson completes itself after the last exercise), Academy piece decisions (play the move for each position) and Legends (10 famous games: replay them, find the famous move, play the winner's moves yourself, or take over at the turning point against the computer).
 >
 > To test accounts and online play, open SIGN IN on the home screen and use the demo account below. Online → Create Classic opens a table; a second account ([second demo account]) can join from another device. Report player / Block player are on the match screen.
 >
@@ -145,16 +149,13 @@ Source: `.github/workflows/ios-simulator-qa.yml` → `qa-captures` branch,
 bar fixed at 9:41. Website captures live separately under `website-captures/`
 and are named `website-*.png`; **never upload those as iOS screenshots.**
 
-Verified captures from run `3ae4a50` (all 8 Maestro flows passed on iPhone 16 Pro Max, iOS 26.2):
-`iphone-6.9-native-02-practice-vs-computer.png`, `-04b-puzzle-solved.png`, `-06-legends-replay.png`,
-`-05-academy-lesson.png`, `-01-home.png` (and the `ipad-13-native-*` equivalents at 2064 × 2752).
-The QA build had no Supabase secrets, so Account shows "Online services unavailable" and Online is
-signed-out — add repository secrets `EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_ANON_KEY` and run
-`apps/mobile/.maestro/optional/09-online-signed-in.yaml` with a disposable account for signed-in shots.
+Final screenshot set: the `qa-captures` branch, `runs/<release sha>/native-ios-simulator-captures-{iphone-6.9,ipad-13}/*/screens/`,
+taken from the release-candidate Release build on the iOS Simulator in the iOS Simulator QA run
+for the release commit (all Maestro flows passed on iPhone 16 Pro Max and iPad Pro 13" M4,
+status bar 9:41). Raw captures for every run are on the `qa-captures` branch under `runs/<sha>/`.
 
-Suggested order (5–6 per device): Practice vs computer, Puzzle solved,
-Legends replay, Academy lesson, Online lobby (signed in — needs QA secrets),
-Home. Captions may be added on top of the real screens but must not show
+Upload order (6 per device): Home, Practice vs computer, Puzzle solved,
+Legends Find the Move, Academy guided lesson, Legends vs Computer. Captions may be added on top of the real screens but must not show
 features the app doesn't have.
 
 App preview (optional): trim the native recording to 15–30 s, 886 × 1920 for

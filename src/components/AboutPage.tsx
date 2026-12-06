@@ -60,10 +60,10 @@ export function AboutPage({ onBack, onNavigate, onPlay }: Props) {
 
       <img
         className="about-banner"
-        src="/brand/chess-universe-banner.jpg"
-        alt="Chess Universe. Play, learn, compete."
-        width={1024}
-        height={438}
+        src="/brand/og-image.jpg"
+        alt="Chess Universe gold cosmic knight. Play, learn, compete."
+        width={1200}
+        height={630}
         decoding="async"
       />
 

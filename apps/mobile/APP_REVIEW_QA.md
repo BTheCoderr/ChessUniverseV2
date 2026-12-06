@@ -21,7 +21,9 @@ application.
 Test with **disposable accounts only**, not the review account or a real player:
 
 1. Create and confirm a test account, then sign in.
-2. Complete an Academy lesson and a puzzle; confirm progress is saved.
+2. Complete an Academy lesson by solving its three exercises on the board (there is
+   no "mark complete" button) and solve a puzzle; confirm progress is saved, is still
+   there after relaunching, and is not shown after signing out or to a second account.
 3. Open Account, select Delete my account, and press **Cancel**; the account
    must remain signed in and usable.
 4. Disconnect network and attempt deletion; the app must show an error and
@@ -33,6 +35,10 @@ Test with **disposable accounts only**, not the review account or a real player:
    associated account data were removed. Check game history retention rules.
 9. Register a new disposable account on the same iPhone and verify the
    deleted account's local progress does not reappear.
+10. Account isolation (no deletion): sign in as account A, solve a puzzle, earn a
+    Legends medal and an Academy position; sign out and sign in as account B on the
+    same iPhone. B must show none of A's progress. Sign back in as A: all of it returns.
+    Repeat on the website in one browser.
 
 Do **not** run the destructive steps on a production account.
 
@@ -44,8 +50,10 @@ Begin the recording by launching the installed app. Show:
 
 - Home navigation and Practice with actual chess moves
 - Puzzles, explanation of an incorrect move, and a correct solution
-- Academy lesson and progress tracking
-- Legends and My Games
+- Academy lesson: demonstration, a wrong move with feedback, a hint, and completing the exercises
+- Legends: Replay, Find the Move (hint, reveal), Play the Game (an off-script move and Show move) and vs Computer from the turning point
+- Academy piece-decision positions (play the move, see why it works)
+- My Games replay of a finished online game
 - Account creation, confirmation, sign-in, and account deletion
 - Online Classic and Battle creation/join flows with two disposable accounts
 - Background/resume of an online game and a challenge invitation
@@ -75,8 +83,10 @@ account solely to demonstrate deletion.
 
 ## Release gate
 
-- [ ] Mobile CI typecheck passed on the release commit
+- [ ] CI, Mobile CI and iOS Simulator QA (iPhone + iPad Maestro) passed on the exact release commit
+- [ ] Account isolation (step 10) passed on iPhone and website
 - [ ] `delete-account` confirmed deployed and JWT-protected
+- [ ] Migration `024_player_progress_atomic_merge.sql` reviewed and applied to production (before the website deploy)
 - [ ] Physical-iPhone registration, sign-in, and deletion passed
 - [ ] Offline practice and saved learning progress passed
 - [ ] Multiplayer worked across two real devices

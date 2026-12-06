@@ -10,6 +10,7 @@ import {
   type TrainingMoment,
 } from "../lib/postGameCoach";
 import { supabase } from "../lib/supabase";
+import { updatePlayerPreferences } from "../lib/playerPreferences";
 import type { Json } from "../lib/database.types";
 import { loadFeedbackSettings, normalizeFeedbackSettings, playChessFeedback, saveFeedbackSettings } from "../lib/feedback";
 import {
@@ -777,18 +778,8 @@ export function LocalGame({ onOpenLibrary, onTrainMoment, userId }: LocalGamePro
               setFeedbackSettings(next);
               saveFeedbackSettings(next);
 
-              if (userId && supabase) {
-                void supabase
-                  .from("player_progress")
-                  .upsert(
-                    {
-                      user_id: userId,
-                      preferences: { feedback: next } as unknown as Json,
-                      updated_at: new Date().toISOString(),
-                    },
-                    { onConflict: "user_id" }
-                  );
-              }
+              // Preferences also hold Academy progress, so change only this setting.
+              if (userId) void updatePlayerPreferences(userId, { feedback: next });
 
               if (enabled) playChessFeedback("move", next);
             }}

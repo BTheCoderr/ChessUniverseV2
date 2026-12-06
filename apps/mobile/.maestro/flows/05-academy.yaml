@@ -1,14 +1,129 @@
 appId: com.bthecoderr.chessuniverse
 name: 05-academy
 ---
+# Academy is an interactive tutorial: watch the demonstration, then solve every
+# exercise on the board. A lesson is completed by the exercises, never by a button.
 - launchApp
 - tapOn:
     id: "home-academy"
 - assertVisible: "Academy"
 - tapOn:
     id: "lesson-board-basics"
-- assertVisible: "BOARD CHECK"
-- takeScreenshot: 05-academy-lesson
+- assertVisible: "LEARNING OBJECTIVES"
+- assertNotVisible: "Mark lesson complete"
+
+# Guided demonstration: step through two animated moves (Black moves first).
+- scrollUntilVisible:
+    element:
+      id: "demo-step"
 - tapOn:
-    id: "lesson-complete-board-basics"
-- assertVisible: "Completed ✓"
+    id: "demo-step"
+- assertVisible: "Move 1 of 7"
+- assertVisible: "…e5"
+- tapOn:
+    id: "demo-step"
+- assertVisible: "Move 2 of 7"
+- takeScreenshot: 05a-academy-demonstration
+
+# Exercise 1 — Black to move from the Black-first starting position.
+- scrollUntilVisible:
+    element:
+      id: "lesson-start-practice"
+- tapOn:
+    id: "lesson-start-practice"
+- assertVisible: "EXERCISE 1/3"
+- assertVisible: "YOU ARE BLACK"
+- assertVisible: "YOUR MOVE · STEP 1/1"
+
+# A legal but wrong move is explained and does not complete anything.
+- tapOn:
+    id: "square-a7"
+- tapOn:
+    id: "square-a6"
+- assertVisible: "NOT QUITE"
+- assertNotVisible: "TAKEAWAY"
+# An impossible move explains the rule instead.
+- tapOn:
+    id: "square-g8"
+- tapOn:
+    id: "square-g6"
+- assertVisible: "NOT A LEGAL MOVE"
+- tapOn:
+    id: "lesson-hint"
+- assertVisible: "HINT 1/3"
+- takeScreenshot: 05-academy-lesson
+
+# Correct: …e5
+- tapOn:
+    id: "square-e7"
+- tapOn:
+    id: "square-e5"
+- assertVisible: "CORRECT"
+- assertVisible: "TAKEAWAY"
+- scrollUntilVisible:
+    element:
+      id: "lesson-next"
+- tapOn:
+    id: "lesson-next"
+
+# Exercise 2 — two moves with a scripted reply from White in between.
+- assertVisible: "EXERCISE 2/3"
+- tapOn:
+    id: "square-g8"
+- tapOn:
+    id: "square-f6"
+- extendedWaitUntil:
+    visible: "WHITE REPLIES.*"
+    timeout: 15000
+- assertVisible: "YOUR MOVE · STEP 2/2"
+- tapOn:
+    id: "square-b8"
+- tapOn:
+    id: "square-c6"
+- assertVisible: "TAKEAWAY"
+- scrollUntilVisible:
+    element:
+      id: "lesson-next"
+- tapOn:
+    id: "lesson-next"
+
+# Exercise 3 — solving the last exercise awards the lesson automatically.
+- assertVisible: "EXERCISE 3/3"
+- assertNotVisible: "LESSON COMPLETE"
+- tapOn:
+    id: "square-f8"
+- tapOn:
+    id: "square-b4"
+- scrollUntilVisible:
+    element:
+      id: "lesson-finish"
+- assertVisible: "LESSON COMPLETE"
+- takeScreenshot: 05b-academy-lesson-complete
+- tapOn:
+    id: "lesson-finish"
+# Back on the lesson list, the lesson now counts as complete.
+- assertVisible: "1/4 lessons complete"
+- takeScreenshot: 05c-academy-progress
+# Piece-decision position (synced from the website)
+- scrollUntilVisible:
+    element:
+      id: "lesson-queen-joins-attack"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "lesson-queen-joins-attack"
+- scrollUntilVisible:
+    element:
+      id: "square-d1"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "square-d1"
+- tapOn:
+    id: "square-h5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: 05d-academy-piece-decision

@@ -7,13 +7,20 @@ function normalize(san) {
 }
 
 test("all curated historical games parse and reach their recorded finish", () => {
-  assert.equal(FAMOUS_GAMES.length, 3);
+  assert.equal(FAMOUS_GAMES.length, 10);
+  assert.equal(new Set(FAMOUS_GAMES.map((game) => game.id)).size, FAMOUS_GAMES.length, "unique ids");
 
   for (const game of FAMOUS_GAMES) {
     const history = famousGameHistory(game);
     assert.ok(history.length > game.criticalPly, `${game.title} has a critical move`);
     const finalPosition = famousPosition(game, history.length);
-    assert.equal(finalPosition.isCheckmate(), true, `${game.title} ends in checkmate`);
+    if (game.ending === "checkmate") {
+      assert.equal(finalPosition.isCheckmate(), true, `${game.title} ends in checkmate`);
+    } else {
+      assert.equal(finalPosition.isGameOver(), false, `${game.title} ended by resignation, not on the board`);
+    }
+    const lastSan = history[history.length - 1].san;
+    assert.equal(lastSan.endsWith("#"), game.ending === "checkmate", `${game.title} ending matches the score`);
   }
 });
 

@@ -23,3 +23,27 @@ name: 06-legends
 - tapOn:
     id: "step-first"
 - assertVisible: "0/.*"
+# Find the Move (Opera Game: 16. Qb8+)
+- tapOn:
+    id: "legend-mode-find"
+- assertVisible: "Find Morphy's final combination"
+- tapOn:
+    id: "square-b3"
+- tapOn:
+    id: "square-b8"
+- assertVisible: "YOU FOUND IT"
+- takeScreenshot: 06c-legends-find-the-move
+# Play the Game as Morphy: 1. e4
+- tapOn:
+    id: "legend-mode-play"
+- tapOn:
+    id: "square-e2"
+- tapOn:
+    id: "square-e4"
+- assertVisible: "e4 — that's the move Paul Morphy played.*"
+- takeScreenshot: 06d-legends-play-the-game
+# vs Computer from the turning point
+- tapOn:
+    id: "legend-mode-rewrite"
+- assertVisible: "Take over at the turning point."
+- takeScreenshot: 06e-legends-vs-computer

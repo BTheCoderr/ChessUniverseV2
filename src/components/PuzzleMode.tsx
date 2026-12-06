@@ -183,7 +183,10 @@ export function PuzzleMode({ onBack, onPractice, userId }: Props) {
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return;
-        if (!error && data) {
+        // Never upload this browser's copy when the account could not be read:
+        // it may be missing progress saved from the iOS app or another browser.
+        if (error) return;
+        if (data) {
           setProgress((current) => mergePuzzleProgress(current, data.puzzle_progress));
         }
         setCloudReady(true);

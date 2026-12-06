@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { clearGuidedLessonProgress } from "../lib/academyTutorialStore";
 import { clearLocalPlayerData } from "../lib/localPlayerData";
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
 import { rankForRating } from "../lib/progression";
@@ -124,14 +125,18 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
       setDeleting(true);
       setMessage("");
 
-      const { error } = await client.functions.invoke("delete-account", { body: {} });
-      if (error) {
+      // Only a confirmed deletion clears this browser and signs out. Anything
+      // else keeps the session and all local progress so the player can retry.
+      const { data, error } = await client.functions.invoke("delete-account", { body: {} });
+      if (error || data?.ok !== true) {
         setDeleting(false);
-        setMessage(error.message);
+        setMessage(error?.message ?? "The server did not confirm account deletion. Please try again.");
         return;
       }
 
-      clearLocalPlayerData();
+      // Forget everything this account left in the browser (synced copies, local-only Academy work, guided lessons).
+      clearLocalPlayerData({ forgetAccount: true });
+      await clearGuidedLessonProgress(session.user.id);
       await client.auth.signOut({ scope: "local" });
       setDeleting(false);
     };
@@ -223,7 +228,7 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
       setMessage(
         error?.message ??
-          "If that email belongs to an account, check your inbox for the recovery link."
+          "If that email belongs to an account, a reset link is on its way. Check your spam or junk folder if it doesn't arrive within a few minutes."
       );
       return;
     }
@@ -241,7 +246,7 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
           emailRedirectTo,
         },
       });
-      setMessage(error?.message ?? "Account created. Check your email if confirmation is enabled.");
+      setMessage(error?.message ?? "Account created. Check your email for a confirmation link from Chess Universe. If it isn't in your inbox within a few minutes, check your spam or junk folder.");
       return;
     }
 

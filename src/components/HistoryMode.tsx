@@ -115,6 +115,7 @@ export function HistoryMode({ onBack, onLearn, onPractice, userId }: Props) {
   }, [scenario, scenarioSelected, scenarioThinking, heroColor]);
 
   const totalMedals = medalCount(progress);
+  const maxMedals = FAMOUS_GAMES.length * 3;
   const completedLegends = FAMOUS_GAMES.filter((item) => gameMedalCount(progress, item.id) === 3).length;
 
   useEffect(() => {
@@ -142,7 +143,10 @@ export function HistoryMode({ onBack, onLearn, onPractice, userId }: Props) {
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return;
-        if (!error && data) {
+        // Never upload this browser's copy when the account could not be read:
+        // it may be missing medals saved from the iOS app or another browser.
+        if (error) return;
+        if (data) {
           setProgress((current) => mergeHistoryProgress(current, data.legends_progress));
         }
         setCloudReady(true);
@@ -367,14 +371,14 @@ export function HistoryMode({ onBack, onLearn, onPractice, userId }: Props) {
             </p>
           </div>
           <div className="campaign-score">
-            <strong>{totalMedals}<span>/9</span></strong>
+            <strong>{totalMedals}<span>/{maxMedals}</span></strong>
             <small>campaign medals</small>
-            <b>{completedLegends}/3 legends mastered</b>
+            <b>{completedLegends}/{FAMOUS_GAMES.length} legends mastered</b>
           </div>
         </div>
 
-        <div className="campaign-progress-track" aria-label={`${totalMedals} of 9 medals earned`}>
-          <span style={{ width: `${(totalMedals / 9) * 100}%` }} />
+        <div className="campaign-progress-track" aria-label={`${totalMedals} of ${maxMedals} medals earned`}>
+          <span style={{ width: `${(totalMedals / maxMedals) * 100}%` }} />
         </div>
 
         <div className="campaign-how">
@@ -436,7 +440,7 @@ export function HistoryMode({ onBack, onLearn, onPractice, userId }: Props) {
           })}
         </div>
 
-        {totalMedals === 9 ? (
+        {totalMedals === maxMedals ? (
           <div className="campaign-complete">
             <div>
               <div className="eyebrow">CAMPAIGN COMPLETE</div>
