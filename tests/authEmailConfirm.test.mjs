@@ -105,7 +105,7 @@ test("/auth/confirm renders a standalone page that verifies only after a tap", (
   const netlify = read("netlify.toml");
   assert.match(netlify, /from = "\/\*"\s*\n\s*to = "\/index\.html"\s*\n\s*status = 200/);
   assert.doesNotMatch(netlify, /from = "\/\*"[\s\S]{0,80}status = 30[12]/);
-  assert.match(netlify, /ignore = "bash scripts\/netlify-ignore\.sh"/);
+  assert.match(netlify, /ignore = "bash scripts\/netlify-ignore\.sh \|\| exit 1"/);
   assert.match(read("vite.config.ts"), /navigateFallbackDenylist: \[\/\^\\\/auth\\\//);
   const ignore = read("scripts/netlify-ignore.sh");
   assert.match(ignore, /set \+e/);

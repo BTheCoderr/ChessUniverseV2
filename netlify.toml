@@ -3,10 +3,10 @@
   publish = "dist"
   # Save Netlify build credits: skip builds when a commit only touches the
   # native app, CI, docs or QA captures. (exit 0 = skip, exit 1 = build)
-  # Any other exit code fails the deploy. scripts/netlify-ignore.sh always
-  # exits 0 (skip) or 1 (build), including when the last production commit is
-  # missing from Netlify's shallow clone.
-  ignore = "bash scripts/netlify-ignore.sh"
+  # Any other exit code fails the deploy before npm starts. The script exits
+  # 0 (skip) or 1 (build). If it is missing from the checkout Netlify uses for
+  # this check, or it exits with any other code, "|| exit 1" still builds.
+  ignore = "bash scripts/netlify-ignore.sh || exit 1"
 
 [build.environment]
   NODE_VERSION = "24"
