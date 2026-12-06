@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// rerun: verify deploy-preview-63 after lime asset removal
 /**
  * Visual + cache audit of a DEPLOYED Chess Universe website (production or a
  * deploy preview). Captures iPhone and desktop screenshots of every main
