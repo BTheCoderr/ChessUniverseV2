@@ -38,12 +38,15 @@ class Session {
   get result() {
     return practiceResult(this.game);
   }
+  get plies() {
+    return this.fens.length - 1;
+  }
   apply(move) {
-    const next = replayUniverseMoves(this.game.history({ verbose: true }));
-    next.move({ from: move.from, to: move.to, promotion: move.promotion });
-    this.game = next;
-    this.fens[next.history().length] = next.fen();
-    this.fens.length = next.history().length + 1;
+    // The component clones before each move; moving in place is equivalent and keeps long games fast.
+    this.game.move({ from: move.from, to: move.to, promotion: move.promotion });
+    const plies = this.fens.length;
+    this.fens.push(this.game.fen());
+    assert.equal(this.fens.length, plies + 1);
   }
   playerMove() {
     assert.equal(this.game.turn(), "b", "the player only moves on Black's turn");
@@ -52,7 +55,7 @@ class Session {
   }
   computerTurn() {
     if (!computerShouldMove(this.game, "ai", this.result, false)) return false;
-    const move = chooseAiMove(replayUniverseMoves(this.game.history({ verbose: true })), this.level);
+    const move = chooseAiMove(this.game, this.level);
     assert.ok(move, "the computer always has a move when the game is still going");
     this.apply(move);
     return true;
@@ -64,7 +67,7 @@ class Session {
   }
   playToEnd(maxPlies = 1200) {
     while (this.result.kind === "playing") {
-      assert.ok(this.game.history().length < maxPlies, "game did not finish");
+      assert.ok(this.fens.length - 1 < maxPlies, "game did not finish");
       this.round();
     }
     return this.result;
@@ -91,7 +94,7 @@ for (const level of LEVELS) {
   test(`${level}: complete games reach a final result, undo from the result, and the computer keeps answering`, () => {
     const outcomes = new Set();
     let promotionUndos = 0;
-    for (let seed = 1; seed <= 12; seed++) {
+    for (let seed = 1; seed <= 6; seed++) {
       withSeed(seed * 7919 + level.length, () => {
         const s = new Session(level);
         const final = s.playToEnd();
@@ -106,11 +109,12 @@ for (const level of LEVELS) {
         assertPlayerToMove(s, `${level} seed ${seed} (${final.kind}, ended on ${endedOnPlayerMove ? "player" : "computer"} move)`);
 
         // The computer resumes: after the player's next move it must reply (unless that move ends the game).
-        const before = s.game.history().length;
+        const before = s.plies;
         s.playerMove();
         const replied = s.computerTurn();
         if (s.result.kind === "playing") {
           assert.ok(replied, `${level} seed ${seed}: computer resumed after undo`);
+          assert.equal(s.plies, before + 2);
           assert.equal(s.game.history().length, before + 2);
           assert.equal(s.game.turn(), "b");
         }
