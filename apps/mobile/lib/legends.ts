@@ -22,12 +22,14 @@ export function heroColor(game: Pick<FamousGame, "criticalPly">): Color {
 
 export function sameMove(move: Pick<Move, "from" | "to" | "promotion"> | undefined, from: Square, to: Square, promotion?: string) {
   if (!move) return false;
-  return move.from === from && move.to === to && (move.promotion ?? undefined) === (promotion ?? move.promotion ?? undefined);
+  // Promotion only matters when the historical move promoted and a piece was chosen.
+  return move.from === from && move.to === to && (!move.promotion || !promotion || move.promotion === promotion);
 }
 
 /** Promotion piece to use when the player taps from→to for the expected historical move. */
 export function promotionFor(expected: Pick<Move, "from" | "to" | "promotion"> | undefined, from: Square, to: Square) {
-  return expected && expected.from === from && expected.to === to ? expected.promotion ?? "q" : "q";
+  if (expected && expected.from === from && expected.to === to) return expected.promotion;
+  return undefined;
 }
 
 export type FullGameStep =
