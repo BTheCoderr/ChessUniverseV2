@@ -224,6 +224,12 @@ export function SupportPage({ onBack, onNavigate, onOpenFeedback, onOpenAccount 
         <h2 id="support-quick-fixes">Quick fixes</h2>
         <ul className="support-checklist">
           <li>
+            <strong>The confirmation or reset email didn’t arrive.</strong> Wait a few minutes, then check
+            your spam or junk folder for an email from Chess Universe. If you find it there, mark it as
+            “Not spam” so future emails reach your inbox. Still nothing? Request a new email and use the
+            newest link.
+          </li>
+          <li>
             <strong>Online games won’t load.</strong> Check your internet connection. Practice, Puzzles,
             Chess Academy, and Legends keep working offline.
           </li>

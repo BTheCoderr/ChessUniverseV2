@@ -74,7 +74,7 @@ export function parseAuthConfirmUrl(href: string): AuthConfirmRequest {
 export function friendlyAuthError(code: string, description?: string | null): string {
   const normalized = code.toLowerCase();
   if (normalized.includes("expired") || normalized === "otp_expired" || /expired|invalid/i.test(description ?? "")) {
-    return "This link has expired or was already used. Request a new email from the Chess Universe app or website and use the newest link.";
+    return "This link has expired or was already used. Request a new email from the Chess Universe app or website and use the newest link (check spam or junk if it doesn't arrive).";
   }
   if (normalized === "invalid_type") return "This link is incomplete. Open the newest Chess Universe email and tap its button again.";
   if (normalized === "access_denied") return "This link is no longer valid. Request a new email and try again.";

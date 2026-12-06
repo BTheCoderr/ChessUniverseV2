@@ -117,3 +117,12 @@ test("no legacy lime brand assets remain in the website or native asset sources"
   }
   assert.match(read("scripts/sync-brand-icons.py"), /"assets\/logo\.png": 1024/);
 });
+
+test("sign-up and reset messages tell people to check spam (shared Brevo sender)", () => {
+  assert.match(read("src/components/AuthPanel.tsx"), /Account created\. Check your email[^"]*spam or junk/);
+  assert.match(read("src/components/AuthPanel.tsx"), /reset link is on its way[^"]*spam or junk/);
+  assert.match(read("src/components/SupportPage.tsx"), /confirmation or reset email didn’t arrive/);
+  const app = read("apps/mobile/app/account.tsx");
+  assert.match(app, /Account created\.[^"]*Check spam or junk/);
+  assert.match(app, /we sent a reset link[^"]*Check spam or junk/);
+});

@@ -223,7 +223,7 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
       setMessage(
         error?.message ??
-          "If that email belongs to an account, check your inbox for the recovery link."
+          "If that email belongs to an account, a reset link is on its way. Check your spam or junk folder if it doesn't arrive within a few minutes."
       );
       return;
     }
@@ -241,7 +241,7 @@ export function AuthPanel({ session, recoveryMode = false, onRecoveryComplete }:
           emailRedirectTo,
         },
       });
-      setMessage(error?.message ?? "Account created. Check your email if confirmation is enabled.");
+      setMessage(error?.message ?? "Account created. Check your email for a confirmation link from Chess Universe. If it isn't in your inbox within a few minutes, check your spam or junk folder.");
       return;
     }
 
