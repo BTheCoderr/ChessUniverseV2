@@ -47,6 +47,7 @@ jobs:
       - run: node scripts/sync-mobile-puzzles.mjs --check
         working-directory: .
       - run: node scripts/sync-mobile-content.mjs --check
+        working-directory: .
       - run: node scripts/sync-mobile-academy.mjs --check
         working-directory: .
       - run: npm ci
