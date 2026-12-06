@@ -70,6 +70,7 @@ for (const run of runs) {
       const swPage = await swContext.newPage();
       try {
         await swPage.goto(base + "/", { waitUntil: "networkidle" });
+        await swPage.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 15000))]));
         await swPage.reload({ waitUntil: "networkidle" });
         const controlled = await swPage.evaluate(() => Boolean(navigator.serviceWorker?.controller));
         await swPage.goto(base + flow.link, { waitUntil: "networkidle" });
