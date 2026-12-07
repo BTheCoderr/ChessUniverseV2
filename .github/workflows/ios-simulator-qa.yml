@@ -178,6 +178,7 @@ jobs:
           DEST="runs/${SRC_SHA:0:7}"
           mkdir -p "$DEST"
           cp -R ../captures/. "$DEST/" || true
+          find "$DEST" -type f -size +90M -print -delete
           printf '[build]\n  ignore = "exit 0"\n' > netlify.toml
           {
             echo "# Chess Universe QA captures"

@@ -93,6 +93,9 @@ mkdir -p "$OUT/screens"
 find "$OUT" -path "$OUT/screens" -prune -o -name '[0-9][0-9]*.png' -print | while read -r f; do
   cp "$f" "$OUT/screens/$LABEL-native-$(basename "$f")"
 done
+# Simulator device logs from a full puzzle run exceed GitHub's 100 MB file limit.
+find "$OUT" -name 'device-simulator.log' -delete
+find "$OUT" -name 'device-xctest.log' -delete
 # Failure screenshots, if any, stay under maestro-debug/ and maestro-output/.
 ls -1 "$OUT/screens" || true
 xcrun simctl spawn "$UDID" log show --last 15m --predicate 'process == "ChessUniverse"' --style compact > "$OUT/app-log.txt" 2>/dev/null || true

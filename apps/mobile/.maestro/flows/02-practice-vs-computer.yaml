@@ -20,6 +20,7 @@ name: 02-practice-vs-computer
     direction: DOWN
     timeout: 15000
     centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "e7, Black pawn.*"
 - assertVisible:
     id: "tab-play"

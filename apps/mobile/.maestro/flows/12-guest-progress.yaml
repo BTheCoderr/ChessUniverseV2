@@ -24,6 +24,13 @@ name: 12-guest-progress
     id: "square-h6"
 - tapOn:
     id: "square-g7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:

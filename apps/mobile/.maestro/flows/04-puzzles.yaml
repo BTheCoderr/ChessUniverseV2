@@ -59,6 +59,13 @@ name: 04-puzzles
     id: "square-h6"
 - tapOn:
     id: "square-g7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - takeScreenshot: 04b-puzzle-solved
 - scrollUntilVisible:
@@ -79,6 +86,13 @@ name: 04-puzzles
     id: "square-h6"
 - tapOn:
     id: "square-g7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -116,6 +130,13 @@ name: 04-puzzles
     id: "square-c4"
 - tapOn:
     id: "square-d5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -139,6 +160,13 @@ name: 04-puzzles
     id: "square-a7"
 - tapOn:
     id: "square-a8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -162,6 +190,13 @@ name: 04-puzzles
     id: "square-a8"
 - tapOn:
     id: "square-b8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -185,6 +220,13 @@ name: 04-puzzles
     id: "square-d6"
 - tapOn:
     id: "square-e7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -208,6 +250,13 @@ name: 04-puzzles
     id: "square-f3"
 - tapOn:
     id: "square-e5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -231,6 +280,13 @@ name: 04-puzzles
     id: "square-d3"
 - tapOn:
     id: "square-e2"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -254,6 +310,13 @@ name: 04-puzzles
     id: "square-d1"
 - tapOn:
     id: "square-h5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -277,6 +340,13 @@ name: 04-puzzles
     id: "square-a1"
 - tapOn:
     id: "square-e1"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -300,6 +370,13 @@ name: 04-puzzles
     id: "square-e3"
 - tapOn:
     id: "square-d5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -323,6 +400,13 @@ name: 04-puzzles
     id: "square-d2"
 - tapOn:
     id: "square-d4"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -346,6 +430,13 @@ name: 04-puzzles
     id: "square-e1"
 - tapOn:
     id: "square-e8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -369,6 +460,13 @@ name: 04-puzzles
     id: "square-e8"
 - tapOn:
     id: "square-e1"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -392,6 +490,13 @@ name: 04-puzzles
     id: "square-d1"
 - tapOn:
     id: "square-d5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -415,6 +520,13 @@ name: 04-puzzles
     id: "square-d8"
 - tapOn:
     id: "square-d4"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -438,6 +550,13 @@ name: 04-puzzles
     id: "square-d2"
 - tapOn:
     id: "square-d4"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -461,6 +580,13 @@ name: 04-puzzles
     id: "square-d4"
 - tapOn:
     id: "square-e5"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -484,6 +610,13 @@ name: 04-puzzles
     id: "square-d5"
 - tapOn:
     id: "square-e4"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -507,6 +640,13 @@ name: 04-puzzles
     id: "square-g5"
 - tapOn:
     id: "square-f7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -530,6 +670,13 @@ name: 04-puzzles
     id: "square-g4"
 - tapOn:
     id: "square-f2"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -553,6 +700,13 @@ name: 04-puzzles
     id: "square-e5"
 - tapOn:
     id: "square-e1"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -576,6 +730,13 @@ name: 04-puzzles
     id: "square-h5"
 - tapOn:
     id: "square-h7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -599,6 +760,13 @@ name: 04-puzzles
     id: "square-h4"
 - tapOn:
     id: "square-h2"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -622,6 +790,13 @@ name: 04-puzzles
     id: "square-c7"
 - tapOn:
     id: "square-c8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -645,6 +820,13 @@ name: 04-puzzles
     id: "square-d5"
 - tapOn:
     id: "square-e7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -668,6 +850,13 @@ name: 04-puzzles
     id: "square-d1"
 - tapOn:
     id: "square-b3"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -691,6 +880,13 @@ name: 04-puzzles
     id: "square-e4"
 - tapOn:
     id: "square-a8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -714,6 +910,13 @@ name: 04-puzzles
     id: "square-e5"
 - tapOn:
     id: "square-h2"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -737,6 +940,13 @@ name: 04-puzzles
     id: "square-a1"
 - tapOn:
     id: "square-a8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -760,6 +970,13 @@ name: 04-puzzles
     id: "square-b7"
 - tapOn:
     id: "square-h7"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -783,6 +1000,13 @@ name: 04-puzzles
     id: "square-d1"
 - tapOn:
     id: "square-d8"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:
@@ -806,6 +1030,13 @@ name: 04-puzzles
     id: "square-h3"
 - tapOn:
     id: "square-g2"
+- scrollUntilVisible:
+    element:
+      text: "WHY IT WORKS"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "WHY IT WORKS"
 - scrollUntilVisible:
     element:

@@ -16,7 +16,7 @@ type PracticeMode="ai"|"local";
 
 
 export function PracticeGame(){
- const {width,height}=useWindowDimensions();const size=Math.min(width-28,Math.max(280,height-620),520);
+ const {width,height}=useWindowDimensions();const size=Math.min(width-28,Math.max(240,height-700),520);
  const [game,setGame]=useState(createUniverseGame);const [mode,setMode]=useState<PracticeMode>("ai");const [selected,setSelected]=useState<Square|null>(null);const [level,setLevel]=useState<AiLevel>("beginner");const [thinking,setThinking]=useState(false);const [flipped,setFlipped]=useState(true);const [promotion,setPromotion]=useState<Promotion>(null);
  const [clockIndex,setClockIndex]=useState(0);const preset=clockPresets[clockIndex];const [whiteTime,setWhiteTime]=useState(preset.seconds);const [blackTime,setBlackTime]=useState(preset.seconds);const aiTimer=useRef<ReturnType<typeof setTimeout>|null>(null);const aiGen=useRef(0);
  const targets=useMemo(()=>selected?new Set(game.moves({square:selected,verbose:true}).map(m=>m.to)):new Set<Square>(),[game,selected]);const current=aiLevels.find(x=>x.id===level)!;

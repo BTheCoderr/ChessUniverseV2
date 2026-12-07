@@ -40,6 +40,7 @@ name: 11-undo-computer
     direction: UP
     timeout: 15000
     centerElement: true
+    visibilityPercentage: 40
 - assertVisible: "e7, Black pawn.*"
 - takeScreenshot: 11-undo-after-computer
 - tapOn:
