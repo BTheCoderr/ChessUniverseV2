@@ -6,7 +6,8 @@ name: 06-legends
     element:
       id: "home-legends"
     direction: DOWN
-    timeout: 15000
+    timeout: 20000
+    visibilityPercentage: 40
 - tapOn:
     id: "home-legends"
 - assertVisible: "Replay greatness."

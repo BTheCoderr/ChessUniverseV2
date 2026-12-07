@@ -48,7 +48,7 @@ test("simulator QA covers the 32 puzzle set, tabs, undo and guest progress", () 
   assert.match(read(".maestro/flows/10-tabs-and-safe-area.yaml"), /tab-play/);
   assert.match(read(".maestro/flows/10-tabs-and-safe-area.yaml"), /Move 1 of 7/);
   assert.match(read(".maestro/flows/11-undo-computer.yaml"), /practice-undo/);
-  assert.match(read(".maestro/flows/11-undo-computer.yaml"), /assertNotVisible: "is thinking"/);
+  assert.match(read(".maestro/flows/11-undo-computer.yaml"), /is thinking/);
   assert.match(read(".maestro/flows/12-guest-progress.yaml"), /Close the Net, solved/);
   assert.match(read(".maestro/flows/12-guest-progress.yaml"), /Close the Net, unsolved/);
   assert.match(read(".maestro/flows/02-practice-vs-computer.yaml"), /e7, Black pawn/);

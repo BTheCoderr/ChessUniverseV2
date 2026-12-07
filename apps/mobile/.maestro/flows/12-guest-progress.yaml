@@ -12,9 +12,9 @@ name: 12-guest-progress
 - tapOn:
     id: "tab-puzzles"
 - extendedWaitUntil:
-    visible: "0/32 solved"
+    visible: "0/32 solved.*"
     timeout: 20000
-- assertVisible: "device progress"
+- assertVisible: ".*device progress"
 - scrollUntilVisible:
     element:
       id: "square-h6"
@@ -30,7 +30,7 @@ name: 12-guest-progress
       id: "puzzle-count"
     direction: UP
     timeout: 20000
-- assertVisible: "1/32 solved"
+- assertVisible: "1/32 solved.*"
 - tapOn:
     id: "tab-account"
 - extendedWaitUntil:
@@ -45,9 +45,9 @@ name: 12-guest-progress
 - tapOn:
     id: "tab-puzzles"
 - extendedWaitUntil:
-    visible: "1/32 solved"
+    visible: "1/32 solved.*"
     timeout: 20000
-- assertVisible: "device progress"
+- assertVisible: ".*device progress"
 - tapOn:
     id: "puzzle-menu"
 - assertVisible: "Close the Net, solved"
@@ -62,9 +62,9 @@ name: 12-guest-progress
 - tapOn:
     id: "tab-puzzles"
 - extendedWaitUntil:
-    visible: "0/32 solved"
+    visible: "0/32 solved.*"
     timeout: 20000
-- assertVisible: "device progress"
+- assertVisible: ".*device progress"
 - tapOn:
     id: "puzzle-menu"
 - assertVisible: "Close the Net, unsolved"

@@ -12,9 +12,9 @@ name: 04-puzzles
 - extendedWaitUntil:
     visible: "Close the Net"
     timeout: 20000
-- assertVisible: "0/32 solved"
-- assertVisible: "1/32"
-- assertVisible: "device progress"
+- assertVisible: "0/32 solved.*"
+- assertVisible: "TRAIN · 1/32"
+- assertVisible: ".*device progress"
 - assertVisible:
     id: "tab-puzzles"
 - tapOn:

@@ -6,10 +6,21 @@ name: 02-practice-vs-computer
     id: "home-practice"
 - assertVisible: "Practice"
 # Chess Universe rule: Black moves first. The player is Black vs the computer.
+- scrollUntilVisible:
+    element:
+      id: "practice-status"
+    direction: DOWN
+    timeout: 15000
 - assertVisible:
     id: "practice-status"
 - assertVisible: "Black to move"
-- assertVisible: "e7, Black pawn"
+- scrollUntilVisible:
+    element:
+      id: "square-e7"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+- assertVisible: "e7, Black pawn.*"
 - assertVisible:
     id: "tab-play"
 - tapOn:
@@ -19,7 +30,13 @@ name: 02-practice-vs-computer
 - extendedWaitUntil:
     visible: "Black to move"
     timeout: 8000
-- assertVisible: "e5, Black pawn"
+- scrollUntilVisible:
+    element:
+      id: "square-e5"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+- assertVisible: "e5, Black pawn.*"
 - tapOn:
     id: "square-g8"
 - tapOn:

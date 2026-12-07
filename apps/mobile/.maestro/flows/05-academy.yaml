@@ -117,8 +117,19 @@ name: 05-academy
       id: "square-d1"
     direction: DOWN
     timeout: 15000
+    visibilityPercentage: 100
+    centerElement: true
 - tapOn:
     id: "square-d1"
+- extendedWaitUntil:
+    visible: "d1, White queen, selected"
+    timeout: 8000
+- scrollUntilVisible:
+    element:
+      id: "square-h5"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
 - tapOn:
     id: "square-h5"
 - scrollUntilVisible:
@@ -126,4 +137,5 @@ name: 05-academy
       text: "WHY IT WORKS"
     direction: DOWN
     timeout: 15000
+    centerElement: true
 - takeScreenshot: 05d-academy-piece-decision

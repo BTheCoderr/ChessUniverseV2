@@ -19,7 +19,13 @@ name: 11-undo-computer
 - extendedWaitUntil:
     visible: "Black to move"
     timeout: 8000
-- assertVisible: "e5, Black pawn"
+- scrollUntilVisible:
+    element:
+      id: "square-e5"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+- assertVisible: "e5, Black pawn.*"
 - scrollUntilVisible:
     element:
       id: "practice-undo"
@@ -28,7 +34,13 @@ name: 11-undo-computer
 - tapOn:
     id: "practice-undo"
 - assertVisible: "Black to move"
-- assertVisible: "e7, Black pawn"
+- scrollUntilVisible:
+    element:
+      id: "square-e7"
+    direction: UP
+    timeout: 15000
+    centerElement: true
+- assertVisible: "e7, Black pawn.*"
 - takeScreenshot: 11-undo-after-computer
 - tapOn:
     id: "square-e7"
@@ -37,6 +49,12 @@ name: 11-undo-computer
 - extendedWaitUntil:
     visible: "Black to move"
     timeout: 8000
-- assertNotVisible: "is thinking"
-- assertVisible: "e5, Black pawn"
+- assertNotVisible: ".*is thinking.*"
+- scrollUntilVisible:
+    element:
+      id: "square-e5"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+- assertVisible: "e5, Black pawn.*"
 - takeScreenshot: 11b-computer-replied
