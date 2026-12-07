@@ -1,0 +1,26 @@
+source=WEBSITE (vite preview of this commit), NOT native iOS
+base=http://127.0.0.1:4173
+captured website-01-home.png
+captured website-02-practice-start.png
+captured website-02b-practice-midgame.png
+captured website-03-academy.png
+captured website-04-puzzles.png
+captured website-05-legends.png
+captured website-06-online.png
+captured website-03b-guided-phone-1-demonstration.png
+captured website-03b-guided-phone-2-wrong-move-and-hint.png
+captured website-03b-guided-phone-3-lesson-complete.png
+guided lesson (phone) completed on the board and persisted
+captured website-03b-guided-tablet-1-demonstration.png
+captured website-03b-guided-tablet-2-wrong-move-and-hint.png
+captured website-03b-guided-tablet-3-lesson-complete.png
+guided lesson (tablet) completed on the board and persisted
+captured website-03b-guided-desktop-1-demonstration.png
+captured website-03b-guided-desktop-2-wrong-move-and-hint.png
+captured website-03b-guided-desktop-3-lesson-complete.png
+guided lesson (desktop) completed on the board and persisted
+captured website-07-privacy.png
+captured website-08-support.png
+video /home/runner/work/ChessUniverseV2/ChessUniverseV2/qa-captures/website/page@aa0c257affd14494b8f323b4a1f62871.webm
+
+page errors:

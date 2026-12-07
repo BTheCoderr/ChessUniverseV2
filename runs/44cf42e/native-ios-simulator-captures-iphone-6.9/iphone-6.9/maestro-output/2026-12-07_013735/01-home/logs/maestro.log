@@ -1,0 +1,32 @@
+01:38:37.666 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+01:38:37.684 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+01:38:37.687 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+01:38:37.687 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+01:38:37.688 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.bthecoderr.chessuniverse" with clear state RUNNING
+01:38:37.691 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.bthecoderr.chessuniverse
+01:39:30.748 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.bthecoderr.chessuniverse
+01:39:30.761 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.bthecoderr.chessuniverse app during launch
+01:39:39.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.bthecoderr.chessuniverse" with clear state COMPLETED
+01:39:39.207 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Classic strategy." is visible RUNNING
+01:39:45.134 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Classic strategy." is visible COMPLETED
+01:39:45.139 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "New worlds." is visible RUNNING
+01:39:45.394 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "New worlds." is visible COMPLETED
+01:39:45.395 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: home-practice is visible RUNNING
+01:39:45.658 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: home-practice is visible COMPLETED
+01:39:45.658 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-home RUNNING
+01:39:45.665 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:39:45.704 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:39:46.007 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-home COMPLETED
+01:39:46.012 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: home-games is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled RUNNING
+01:39:46.995 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: home-games
+01:39:47.050 [ INFO] maestro.Maestro.swipeFromCenter: Swiping UP from center
+01:39:51.064 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 440, DeviceWidth: 956
+01:39:51.070 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=22, y=747, width=396, height=84)
+01:39:51.071 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+01:39:51.130 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=home-games, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+01:39:51.130 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+01:39:51.131 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: home-games is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+01:39:51.131 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01b-home-modes RUNNING
+01:39:51.187 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:39:51.189 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:39:51.408 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01b-home-modes COMPLETED

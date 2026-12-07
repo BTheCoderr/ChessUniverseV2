@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="QA ipad-13 - iOS 26.2 - A92D817D-AA4E-4C91-B2EE-56AE1B09AB2A" tests="11" failures="1" time="1189.176" timestamp="2026-12-07T01:34:23">
+    <testcase id="01-home" name="01-home" classname="01-home" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/01-home.yaml" time="74.476" timestamp="2026-12-07T01:34:23" status="SUCCESS"/>
+    <testcase id="02-practice-vs-computer" name="02-practice-vs-computer" classname="02-practice-vs-computer" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/02-practice-vs-computer.yaml" time="69.646" timestamp="2026-12-07T01:35:37" status="SUCCESS"/>
+    <testcase id="03-practice-two-player-undo" name="03-practice-two-player-undo" classname="03-practice-two-player-undo" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/03-practice-two-player-undo.yaml" time="43.848" timestamp="2026-12-07T01:36:47" status="SUCCESS"/>
+    <testcase id="04-puzzles" name="04-puzzles" classname="04-puzzles" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/04-puzzles.yaml" time="445.475" timestamp="2026-12-07T01:37:31" status="ERROR">
+      <failure>No visible element found: "WHY IT WORKS"</failure>
+    </testcase>
+    <testcase id="10-tabs-and-safe-area" name="10-tabs-and-safe-area" classname="10-tabs-and-safe-area" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/10-tabs-and-safe-area.yaml" time="52.491" timestamp="2026-12-07T01:44:57" status="SUCCESS"/>
+    <testcase id="11-undo-computer" name="11-undo-computer" classname="11-undo-computer" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/11-undo-computer.yaml" time="34.019" timestamp="2026-12-07T01:45:49" status="SUCCESS"/>
+    <testcase id="12-guest-progress" name="12-guest-progress" classname="12-guest-progress" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/12-guest-progress.yaml" time="152.633" timestamp="2026-12-07T01:46:23" status="SUCCESS"/>
+    <testcase id="05-academy" name="05-academy" classname="05-academy" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/05-academy.yaml" time="111.362" timestamp="2026-12-07T01:48:56" status="SUCCESS"/>
+    <testcase id="06-legends" name="06-legends" classname="06-legends" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/06-legends.yaml" time="107.743" timestamp="2026-12-07T01:50:47" status="SUCCESS"/>
+    <testcase id="07-online-signed-out" name="07-online-signed-out" classname="07-online-signed-out" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/07-online-signed-out.yaml" time="40.269" timestamp="2026-12-07T01:52:35" status="SUCCESS"/>
+    <testcase id="08-account-validation" name="08-account-validation" classname="08-account-validation" file="/Users/runner/work/ChessUniverseV2/ChessUniverseV2/apps/mobile/.maestro/flows/08-account-validation.yaml" time="56.299" timestamp="2026-12-07T01:53:15" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

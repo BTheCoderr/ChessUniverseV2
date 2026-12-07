@@ -1,0 +1,62 @@
+01:56:12.358 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+01:56:12.358 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+01:56:12.359 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+01:56:12.359 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+01:56:12.359 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.bthecoderr.chessuniverse" RUNNING
+01:56:15.726 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.bthecoderr.chessuniverse
+01:56:15.727 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.bthecoderr.chessuniverse app during launch
+01:56:18.964 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.bthecoderr.chessuniverse" COMPLETED
+01:56:18.964 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: home-account RUNNING
+01:56:20.553 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Sign in, title=, value=, text=, hintText=, resource-id=home-account, bounds=[346,98][418,125], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=346, y=98, width=72, height=27))
+01:56:20.832 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:56:20.833 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (382, 111) using hierarchy based logic for wait
+01:56:20.833 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:56:20.834 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:21.747 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:56:21.748 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: home-account COMPLETED
+01:56:21.748 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 08-account RUNNING
+01:56:21.749 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:56:21.750 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:21.874 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 08-account COMPLETED
+01:56:21.881 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when id: account-email is visible RUNNING
+01:56:22.122 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: account-email RUNNING
+01:56:22.316 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Email, title=, value=, text=, hintText=Email, resource-id=account-email, bounds=[44,234][396,282], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=44, y=234, width=352, height=48))
+01:56:22.570 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:56:22.571 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (220, 258) using hierarchy based logic for wait
+01:56:22.572 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:56:22.572 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:23.676 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:56:23.678 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: account-email COMPLETED
+01:56:23.679 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text not-an-email RUNNING
+01:56:23.774 [ INFO] maestro.Maestro.inputText: Inputting text: not-an-email
+01:56:28.263 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text not-an-email COMPLETED
+01:56:28.264 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: account-password RUNNING
+01:56:28.514 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Password, title=, value=, text=, hintText=Password, resource-id=account-password, bounds=[44,295][396,343], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=44, y=295, width=352, height=48))
+01:56:28.795 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:56:28.797 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (220, 319) using hierarchy based logic for wait
+01:56:28.798 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:56:28.798 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:29.983 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:56:29.984 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: account-password COMPLETED
+01:56:29.984 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text x RUNNING
+01:56:29.984 [ INFO] maestro.Maestro.inputText: Inputting text: x
+01:56:31.040 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text x COMPLETED
+01:56:31.040 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Hide Keyboard RUNNING
+01:56:31.046 [ INFO] maestro.Maestro.hideKeyboard$lambda$13: Hiding Keyboard
+01:56:40.158 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Hide Keyboard COMPLETED
+01:56:40.164 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: account-submit RUNNING
+01:56:40.364 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Sign in, title=, value=, text=, hintText=, resource-id=account-submit, bounds=[43,358][397,405], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=43, y=358, width=354, height=47))
+01:56:40.644 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via stabilised hierarchy (null settle after a scroll)
+01:56:40.838 [ INFO] maestro.Maestro.refreshElementUntilStable-Hkttul8: Element is still moving (null -> Bounds(x=43, y=358, width=354, height=47)). Waiting for its position to settle.
+01:56:41.206 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (220, 381) using hierarchy based logic for wait
+01:56:41.213 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:56:41.213 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:42.117 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:56:42.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: account-submit COMPLETED
+01:56:42.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Enter a valid email address." is visible RUNNING
+01:56:42.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Enter a valid email address." is visible COMPLETED
+01:56:42.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 08b-account-validation RUNNING
+01:56:42.291 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:56:42.292 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:56:42.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 08b-account-validation COMPLETED
+01:56:42.449 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when id: account-email is visible COMPLETED

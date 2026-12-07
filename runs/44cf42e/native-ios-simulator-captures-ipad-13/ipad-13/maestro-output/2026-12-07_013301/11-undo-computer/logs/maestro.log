@@ -1,0 +1,110 @@
+01:45:49.729 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+01:45:49.730 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+01:45:49.731 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+01:45:49.731 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+01:45:49.731 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.bthecoderr.chessuniverse" RUNNING
+01:45:52.850 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.bthecoderr.chessuniverse
+01:45:52.851 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.bthecoderr.chessuniverse app during launch
+01:45:57.714 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.bthecoderr.chessuniverse" COMPLETED
+01:45:57.718 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: tab-play is visible RUNNING
+01:46:00.674 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: tab-play is visible COMPLETED
+01:46:00.684 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: tab-play RUNNING
+01:46:00.951 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Play, tab, 2 of 5, title=, value=, text=, hintText=, resource-id=tab-play, bounds=[206,1303][413,1351], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=206, y=1303, width=207, height=48))
+01:46:01.492 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:01.494 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (309, 1327) using hierarchy based logic for wait
+01:46:01.495 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:01.496 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:03.711 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:03.713 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: tab-play COMPLETED
+01:46:03.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Black to move" is visible RUNNING
+01:46:04.142 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Black to move" is visible COMPLETED
+01:46:04.143 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: square-e7 RUNNING
+01:46:04.481 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=e7, Black pawn, title=, value=, text=, hintText=, resource-id=square-e7, bounds=[451,834][516,899], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=451, y=834, width=65, height=65))
+01:46:04.907 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:04.909 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (483, 866) using hierarchy based logic for wait
+01:46:04.910 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:04.911 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:06.071 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:06.072 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: square-e7 COMPLETED
+01:46:06.073 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: square-e5 RUNNING
+01:46:06.435 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=e5, empty, legal move, title=, value=, text=, hintText=, resource-id=square-e5, bounds=[451,704][516,769], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=451, y=704, width=65, height=65))
+01:46:06.884 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:06.885 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (483, 736) using hierarchy based logic for wait
+01:46:06.886 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:06.886 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:07.975 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:07.975 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: square-e5 COMPLETED
+01:46:07.976 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Black to move" is visible RUNNING
+01:46:09.043 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Black to move" is visible COMPLETED
+01:46:09.044 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: square-e5 is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering enabled RUNNING
+01:46:09.361 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1032, DeviceWidth: 1376
+01:46:09.361 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=451, y=704, width=65, height=65)
+01:46:09.361 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+01:46:09.362 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=square-e5, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=15000, waitToSettleTimeoutMs=null, centerElement=true, originalSpeedValue=40, label=null, optional=false).centerElement
+01:46:09.362 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+01:46:09.362 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: square-e5 is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering enabled COMPLETED
+01:46:09.362 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "e5, Black pawn.*" is visible RUNNING
+01:46:09.732 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "e5, Black pawn.*" is visible COMPLETED
+01:46:09.733 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: practice-undo is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled RUNNING
+01:46:10.193 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1032, DeviceWidth: 1376
+01:46:10.193 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=906, y=978, width=72, height=14)
+01:46:10.193 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+01:46:10.194 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=practice-undo, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+01:46:10.194 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+01:46:10.194 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: practice-undo is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+01:46:10.194 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: practice-undo RUNNING
+01:46:10.530 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Undo round, title=, value=, text=, hintText=, resource-id=practice-undo, bounds=[906,978][978,992], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=906, y=978, width=72, height=14))
+01:46:11.082 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:11.084 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (942, 985) using hierarchy based logic for wait
+01:46:11.086 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:11.087 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:12.357 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:12.357 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: practice-undo COMPLETED
+01:46:12.358 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Black to move" is visible RUNNING
+01:46:12.690 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Black to move" is visible COMPLETED
+01:46:12.690 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling UP until id: square-e7 is visible with speed 40, visibility percentage 40%, timeout 15000 ms, with centering enabled RUNNING
+01:46:12.993 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1032, DeviceWidth: 1376
+01:46:12.993 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=451, y=834, width=65, height=65)
+01:46:12.993 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+01:46:12.993 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=square-e7, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=UP, scrollDuration=601, visibilityPercentage=40, timeout=15000, waitToSettleTimeoutMs=null, centerElement=true, originalSpeedValue=40, label=null, optional=false).centerElement
+01:46:12.995 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 0.0
+01:46:12.995 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling UP until id: square-e7 is visible with speed 40, visibility percentage 40%, timeout 15000 ms, with centering enabled COMPLETED
+01:46:12.995 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "e7, Black pawn.*" is visible RUNNING
+01:46:13.265 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "e7, Black pawn.*" is visible COMPLETED
+01:46:13.265 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 11-undo-after-computer RUNNING
+01:46:13.267 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:46:13.268 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:13.498 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 11-undo-after-computer COMPLETED
+01:46:13.498 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: square-e7 RUNNING
+01:46:13.720 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=e7, Black pawn, title=, value=, text=, hintText=, resource-id=square-e7, bounds=[451,834][516,899], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=451, y=834, width=65, height=65))
+01:46:14.184 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:14.186 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (483, 866) using hierarchy based logic for wait
+01:46:14.187 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:14.187 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:15.343 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:15.354 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: square-e7 COMPLETED
+01:46:15.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: square-e5 RUNNING
+01:46:15.629 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=e5, empty, legal move, title=, value=, text=, hintText=, resource-id=square-e5, bounds=[451,704][516,769], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=451, y=704, width=65, height=65))
+01:46:16.060 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+01:46:16.062 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (483, 736) using hierarchy based logic for wait
+01:46:16.063 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+01:46:16.063 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:17.156 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+01:46:17.156 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: square-e5 COMPLETED
+01:46:17.157 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Black to move" is visible RUNNING
+01:46:18.188 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Black to move" is visible COMPLETED
+01:46:18.191 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*is thinking.*" is not visible RUNNING
+01:46:19.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*is thinking.*" is not visible COMPLETED
+01:46:19.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: square-e5 is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering enabled RUNNING
+01:46:19.489 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1032, DeviceWidth: 1376
+01:46:19.489 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=451, y=704, width=65, height=65)
+01:46:19.489 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+01:46:19.490 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=square-e5, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=15000, waitToSettleTimeoutMs=null, centerElement=true, originalSpeedValue=40, label=null, optional=false).centerElement
+01:46:19.490 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+01:46:19.490 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: square-e5 is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering enabled COMPLETED
+01:46:19.490 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "e5, Black pawn.*" is visible RUNNING
+01:46:19.764 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "e5, Black pawn.*" is visible COMPLETED
+01:46:19.764 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 11b-computer-replied RUNNING
+01:46:19.768 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+01:46:19.770 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+01:46:20.043 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 11b-computer-replied COMPLETED

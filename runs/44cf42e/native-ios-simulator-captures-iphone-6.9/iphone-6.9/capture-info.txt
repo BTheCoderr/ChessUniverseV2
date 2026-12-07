@@ -1,0 +1,11 @@
+device=iPhone 16 Pro Max
+runtime=com.apple.CoreSimulator.SimRuntime.iOS-26-2
+udid=1E1D9569-4A1A-4D1E-9FBA-810AEFA1BC3B
+app=ChessUniverse.app
+bundle_version=1.0
+bundle_build=1
+bundle_id=com.bthecoderr.chessuniverse
+captured_at=2026-12-07T01:37:25Z
+source=NATIVE iOS SIMULATOR (Expo Release build, not the website)
+driver_timeout_ms=480000
+maestro_exit=1
